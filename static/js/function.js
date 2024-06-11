@@ -30,7 +30,7 @@ function pageInit() {
     link_scroll()
 }
 
-getScrollTop(window.pageYOffset)
+getScrollTop(0)
 
 // 滚动处理
 function getScrollTop(scrollTop) {
