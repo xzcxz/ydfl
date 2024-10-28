@@ -6,67 +6,52 @@ var scrollTop = 0,
     body = document.querySelector('body'),
     header = document.querySelector('.header'),
     common_banner = document.querySelector('.common_banner'),
-    direction = 'down',
     parallax = document.querySelector('.parallax'),
-    interleaveOffset = 0.5;
+    allOnce = false
 
 // 滚动条初始化
-var Scrollbar = window.Scrollbar;
-Scrollbar.initAll({damping: 0.07,renderByPixels: false});
-var scrollbar = Scrollbar.get(document.querySelector('[data-scrollbar]'))
-scrollbar.addListener((status) => {
-    window.pageYOffset = scrollbar.scrollTop;
-    getScrollTop(window.pageYOffset)
-});
-
-// 全局初始化
-function pageInit() {
-    setTimeout(function () {
-        AOS.init({scroll: 0, mobile: all_mobile, once: true});
-        !document.documentElement.querySelector('#index') ? $('.each_animate').addClass('on') : ''
-        common_banner ? common_banner.classList.add('on') : ''
-    }, 50)
-
-    link_scroll()
+if (clientWidth > all_mobile) {
+    var lenis = new Lenis()
+    lenis.on('scroll', (e) => {
+        scrollTop = e.actualScroll
+        getScrollTop(scrollTop)
+    })
+    function raf(time) {
+        lenis.raf(time)
+        requestAnimationFrame(raf)
+    }
+    requestAnimationFrame(raf)
+    getScrollTop(lenis.actualScroll)
+}else {
+    window.addEventListener('scroll',function () {
+        var scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+        getScrollTop(scrollTop)
+    })
 }
 
-getScrollTop(0)
+function pageInit() {
+    setTimeout(function () {
+        getAnchor()
+        common_banner ? common_banner.classList.add('on') : ''
+        $('.parallax .common_bg').addClass('on')
+    }, 50)
+}
+pageInit()
 
 // 滚动处理
 function getScrollTop(scrollTop) {
-    AOS.init({scroll: 0, mobile: all_mobile, once: true});
-    header ? scrollTop > 100 ? header.classList.add('on') : header.classList.remove('on') : ''
-    parallax ? getTransform(parallax,scrollTop * 0.9) : ''
+    AOS.init({mobile: all_mobile, once: allOnce});
+    header ? scrollTop > 300 ? header.classList.add('on') : header.classList.remove('on') : ''
+    parallax ? getTransform(parallax,scrollTop) : ''
 }
 
 // anchor
-function GetRequest() {
-    var url = location.search;
-    var theRequest = {};
-    if (url.indexOf("?") !== -1) {
-        var str = url.substr(1);
-        strs = str.split("&");
-        for(var i = 0; i < strs.length; i ++) {
-            theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
-        }
-    }
-    return theRequest;
-}
-
-function link_scroll() {
-    var anchor = GetRequest().scrollTo;
-    if(anchor!==''){
-        var ele = document.querySelector('#'+anchor);
-        if(ele){
-            var offsetTop = ele.offsetTop
-            if (clientWidth > all_mobile) {
-                scrollbar.scrollTo(0, offsetTop, 1200);
-            }else {
-                $('html').animate({
-                    scrollTop: offsetTop
-                },1000)
-            }
-        }
+function getAnchor() {
+    var currentUrl = window.location.href;
+    var url = new URL(currentUrl);
+    var idParameter = url.searchParams.get('scrollTo');
+    if (idParameter) {
+        lenis.scrollTo('#'+idParameter)
     }
 }
 
@@ -88,76 +73,10 @@ function clickDown(e) {
     $(e).parent().siblings().find('.hide').slideUp(300)
 }
 
+$(document).on('click','.anchor',function () {
+    lenis.scrollTo('#'+$(this).attr('data-anchor'))
+})
+
 function backTop() {
-    window.pageYOffset !== 0 ? scrollbar.scrollTo(0, 0, 1200) : ''
+    window.pageYOffset !== 0 ? lenis.scrollTo(0,{lerp:0.08}) : ''
 }
-
-function MouseDown() {
-    // 下
-}
-
-function MouseUp() {
-    // 上
-}
-
-$('.each_animate').each(function (index, ele) {
-    var $span = $(ele).find('span');
-    var text = $(ele).text(); // 获取<p>标签的内部HTML内容
-    if ($span.length === 0) {
-        // 如果没有找到<span>，直接对整个文本进行拆分
-        var textArray = text.split('');
-        var html = '';
-        for (var i in textArray) {
-            html += '<div style="display: inline-block;">' + textArray[i] + '</div>';
-        }
-        $(ele).html(html); // 替换原来的<p>内容
-    } else {
-        // 如果找到了<span>，对<span>内部的文本进行拆分
-        var spanText = $span.html();
-        var spanTextArray = spanText.split('');
-        var spanHtml = '';
-        for (var i in spanTextArray) {
-            spanHtml += '<div style="display: inline-block;">' + spanTextArray[i] + '</div>';
-        }
-        $span.html(spanHtml); // 替换<span>内部的内容
-    }
-
-    $(ele).contents().filter(function () {
-        return this.nodeType === 3; // 保留文本节点
-    }).each(function () {
-        var text = $(this).text();
-        var textArray = text.split('');
-        var html = '';
-        for (var i in textArray) {
-            html += '<div style="display: inline-block;">' + textArray[i] + '</div>';
-        }
-        $(this).replaceWith(html);
-    });
-
-    $(ele).find('div').each(function (index, ele) {
-        let delay = index * 0.03 + 0.2;
-        $(ele).css({
-            'transition-delay': delay + 's',
-            'opacity': '0',
-            'transform': 'translateX(10px)',
-            'min-width': '10px'
-        });
-    });
-});
-
-// addEventListener
-$(document).on('mousewheel', function(event) {
-    var delta = event.originalEvent.deltaY || -event.originalEvent.detail;
-    if (delta > 0) {
-        direction = 'down';
-        MouseDown()
-    } else {
-        direction = 'up';
-        MouseUp()
-    }
-});
-
-// Swiper
-
-pageInit()
-

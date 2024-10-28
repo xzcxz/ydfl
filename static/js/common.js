@@ -40,35 +40,40 @@ function animateCount(e) {
     var demo = { score: 0 },
         scoreDisplay = e,
         to = e.getAttribute('data-to'),
-        speed = e.getAttribute('data-speed') * 1,
-        separator = e.getAttribute('data-separator'),
-        to_fixed = e.getAttribute('data-fixed');
-
+        speed = e.getAttribute('data-speed') * 1;
+    var re = /[^0123456789.]/g;
+    var result;
+    var array = [];
+    while((result = re.exec(to)) !==null){
+        result.index = to.length-result.index-1
+        array.unshift(result)
+    }
+    var automatic = 0;
     if (to !== null) {
         if (to.indexOf('.') !== -1) {
-            var automatic = (to.length -1)-to.indexOf('.')
+            automatic = (to.length -1)-to.indexOf('.')
         }
     }
     if (speed === 0) {
         speed = 1;
     }
     TweenLite.to(demo, speed, {
-        score: to,
+        score: to.replaceAll(re,''),
         onUpdate: showScore
     });
     function showScore() {
-        if (separator !== null) {
-            scoreDisplay.innerHTML = formatNumberWithCommasAndDecimal(demo.score, to_fixed, separator);
-        }else if (to_fixed !== null) {
-            scoreDisplay.innerHTML = demo.score.toFixed(automatic);
-        }else {
-            scoreDisplay.innerHTML = demo.score.toFixed(0);
-        }
+        scoreDisplay.innerHTML = formatNumberWithCommasAndDecimal(demo.score, automatic, array);
     }
 }
 function formatNumberWithCommasAndDecimal(number, decimalPlaces,separator) {
     var formattedNumber = number.toFixed(decimalPlaces);
-    formattedNumber = formattedNumber.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+    if(separator.length>0){
+        for(let i=0;i<separator.length;i++){
+            if(formattedNumber.length>separator[i].index){
+                formattedNumber = formattedNumber.slice(0,formattedNumber.length-separator[i].index)+separator[i][0]+formattedNumber.slice(formattedNumber.length-separator[i].index)
+            }
+        }
+    }
     return formattedNumber;
 }
 
@@ -168,81 +173,6 @@ $('.text_effect').each(function (index,ele) {
     })
 })
 
-// text_effect2 start
-const DOM = {};
-var domDelay = 180;
-DOM.enter = document.querySelectorAll('.text_effect2 .appoint');
-for (let i = 0; i < DOM.enter.length; i++) {
-    function rgbToHex(rgb) {
-        var rgbValues = rgb.match(/\d+/g);
-        var hexColor = '#' + rgbValues.map(function (value) {
-            var hex = parseInt(value).toString(16);
-            return hex.length === 1 ? '0' + hex : hex;
-        }).join('');
-        return hexColor;
-    }
-
-    DOM.enter.forEach(element => {
-        const text = element.textContent;
-        element.innerHTML = '';
-
-        for (const char of text) {
-            const charSpan = document.createElement('span');
-            charSpan.textContent = char;
-            element.appendChild(charSpan);
-        }
-    });
-
-    DOM.enter[i].addEventListener('mouseenter', function () {
-        var span = DOM.enter[i].querySelectorAll('span');
-        var data_color = DOM.enter[i].getAttribute('data-color')
-        anime.remove(span);
-        anime({
-            targets: span,
-            delay: (t, i) => i * 20,
-            translateY: [
-                {value: 10, duration: domDelay, easing: 'easeInQuad'},
-                {value: [-10, 0], duration: domDelay, easing: 'easeOutQuad'}
-            ],
-            opacity: [
-                {value: 0, duration: domDelay, easing: 'linear'},
-                {value: 1, duration: domDelay, easing: 'linear'}
-            ],
-            color: {
-                value: data_color,
-                duration: 1,
-                delay: (t, i, l) => i * 20 + 150
-            }
-        });
-    });
-
-    DOM.enter[i].addEventListener('mouseleave', function () {
-        var span = DOM.enter[i].querySelectorAll('span');
-        var color_ = window.getComputedStyle(DOM.enter[i]).color;
-        var hexColor = rgbToHex(color_);
-        anime.remove(span);
-        anime({
-            targets: span,
-            delay: (t, i, l) => (l - i - 1) * 20,
-            translateY: [
-                {value: 10, duration: domDelay, easing: 'easeInQuad'},
-                {value: [-10, 0], duration: domDelay, easing: 'easeOutQuad'}
-            ],
-            opacity: [
-                {value: 0, duration: domDelay, easing: 'linear'},
-                {value: 1, duration: domDelay, easing: 'linear'}
-            ],
-            color: {
-                value: hexColor,
-                duration: 1,
-                delay: (t, i, l) => (l - i - 1) * 20 + 150
-            }
-        });
-    });
-}
-
-// text_effect2 end
-
 var magnets = document.querySelectorAll('.hover_button')
 for (let i = 0; i < magnets.length; i++) {
     var speed = magnets[i].getAttribute('data-speed')
@@ -251,7 +181,6 @@ for (let i = 0; i < magnets.length; i++) {
     }
     var strength = speed
 }
-
 
 magnets.forEach( (magnet) => {
     magnet.addEventListener('mousemove', moveMagnet );
@@ -443,4 +372,3 @@ const Pull = {
 function easeOutQuad(t) {
     return t * (2 - t);
 }
-

@@ -1,140 +1,160 @@
 $f: 19.2;
-
 * {
   padding: 0;
   margin: 0;
   list-style: none;
   text-decoration: none;
   outline: none;
-  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif
 }
 
 body {
   width: 100%;
   overflow-x: hidden;
-  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif
 }
 
 html {
-  font-size: 62.5%;
+  font-size: 62.5%
 }
 
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
+*, *::after, *::before {
+  box-sizing: border-box
 }
 
 img {
   object-fit: cover;
-  vertical-align: middle;
+  vertical-align: middle
 }
 
 img:not(.none) {
   max-width: 100%;
-  max-height: 100%;
+  max-height: 100%
 }
 
 textarea {
   resize: none;
-  font-family: inherit;
+  font-family: inherit
 }
 
 button {
   border: none;
-  cursor: pointer;
+  cursor: pointer
 }
 
-.bezier .swiper-wrapper,
-.div_bezier {
-  transition-timing-function: cubic-bezier(0.77, 0, 0.175, 1) !important;
+.bezier .swiper-wrapper, .div_bezier {
+  transition-timing-function: cubic-bezier(0.77, 0, 0.175, 1) !important
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: collapse
 }
 
 ::-webkit-scrollbar {
+  display: none;
+  width: 0
+}
+[data-lenis-prevent]{
+  padding: 0 20px 0 0;
+}
+[data-lenis-prevent]::-webkit-scrollbar{
+  width: 4px;
+  display: block;
+}
+[data-lenis-prevent]::-webkit-scrollbar-thumb{
+  background: #666;
+}
+[data-lenis-prevent]::-webkit-scrollbar-track{
+  background: rgba(0,0,0,.1);
+}
+._scroll_y {
+  position: fixed;
+  top: 0;
+  right: 3px;
   width: 6px;
+  height: 100vh;
+  z-index: 9999;
+  border-radius: 10px
+}
+
+._scroll_y div {
+  width: 100%;
+  height: 0;
+  border-radius: 10px;
+  background: black;
+  opacity: 0;
+  position: relative;
+  transition: opacity 0.3s ease;
+  cursor: grab
 }
 
 ::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 0.4rem;
+  border-radius: 0.4rem
 }
 
 ::-webkit-scrollbar-track {
-  background-color: transparent;
+  background-color: transparent
 }
 
 [data-wheel]::-webkit-scrollbar {
-  width: 7px;
+  width: 7px
 }
 
 [data-wheel]::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 0.4rem;
+  border-radius: 0.4rem
 }
 
 [data-wheel]::-webkit-scrollbar-track {
-  background-color: transparent;
+  background-color: transparent
 }
 
-[data-scrollbar] {
-  height: 100vh;
+html.lenis, html.lenis body {
+  height: auto
 }
 
-.scroll-content {
-  overflow: hidden;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important
 }
 
-.scrollbar-thumb {
-  width: 5px !important;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain
 }
 
-@media screen and (max-width: 1024px) {
-  .scrollbar-thumb {
-    width: 0 !important;
-  }
+.lenis.lenis-stopped {
+  overflow: hidden
 }
 
-.scrollbar-track-y {
-  z-index: 9999 !important;
-}
-
-.scrollbar-track {
-  background-color: transparent !important;
-  right: 0 !important;
-}
-
-.scrollbar-track:hover {
-  cursor: grab;
-}
-
-.scrollbar-thumb {
-  background: rgba(0, 0, 0, .5) !important;
+.lenis.lenis-scrolling iframe {
+  pointer-events: none
 }
 
 section {
-  overflow: hidden;
+  overflow: hidden
 }
 
 section.unset {
-  overflow: unset;
+  overflow: unset
 }
 
-// @keyframes
+.common_bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1
+}
 
-
-// header
 .header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100px;
+  padding: 0 30px 0 60px;
   z-index: 9999;
-  padding: 0 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -144,13 +164,6 @@ section.unset {
   }
 }
 
-body.acquiesce {
-  .header {
-
-  }
-}
-
-// footer
 .footer{
 
 }
