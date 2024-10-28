@@ -73,6 +73,24 @@ function clickDown(e) {
     $(e).parent().siblings().find('.hide').slideUp(300)
 }
 
+// Horizontal
+function getHorizontal(ele) {
+    $(ele).each(function (i,e) {
+        var height = ($(e).find('.x').width() - $(e).find('.wrap').width()) + clientHeight
+        var start = $(e).position().top
+        var end = (start + height) - clientHeight
+        $(ele).css('height', height + 'px')
+        if (scrollTop >= start && scrollTop <= end) {
+            $(e).find('.x').css('transform', 'translate3d(-' + (scrollTop - start) + 'px, 0px, 0px)')
+        }else if (scrollTop <= start) {
+            $(e).find('.x').css('transform', 'translate3d(0px, 0px, 0px)')
+        }
+        if (scrollTop >= end) {
+            $(e).find('.x').css('transform', 'translate3d(-'+ (height-clientHeight) +'px, 0px, 0px)')
+        }
+    })
+}
+
 $(document).on('click','.anchor',function () {
     lenis.scrollTo('#'+$(this).attr('data-anchor'))
 })
