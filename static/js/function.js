@@ -81,7 +81,9 @@ function getHorizontal(ele) {
         var height = ($(e).find('.x').width() - $(e).find('.wrap').width()) + clientHeight
         var start = $(e).position().top
         var end = (start + height) - clientHeight
-        $(ele).css('height', height + 'px')
+        if (height >= clientHeight) {
+            $(ele).css('height', height + 'px')
+        }
         if (scrollTop >= start && scrollTop <= end) {
             $(e).find('.x').css('transform', 'translate3d(-' + (scrollTop - start) + 'px, 0px, 0px)')
         }else if (scrollTop <= start) {
