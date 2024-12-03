@@ -151,6 +151,10 @@ document.querySelectorAll('[data-wheel]').forEach(function(element) {
     });
 });
 
+$('.common_stop').on('mousewheel', function(e) {
+    return false;
+});
+
 
 $('.text_effect').each(function (index,ele) {
     var ly = $(ele).data('delay');
