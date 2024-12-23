@@ -112,20 +112,32 @@ function Text() {
 }
 
 $('.each_animate').each(function (index, ele) {
+    var sync = $(ele).is('[data-sync]')
+    if(sync && $(ele).children().length>0){
+        $(ele).children().each(function(_,e){
+            each_animate(e)
+        })
+    }else{
+        each_animate(ele)
+    }
+});
+
+function each_animate(ele) {
     var text = $(ele).html();
-    var size = $(ele).css('font-size')
     var html = '';
-    var parts = text.split(/(<.*?>|<\/.*?>)/);
+    text = text.replace(/>\s+</g, '><').trim()
+    var reg = /(<.*?>|<\/.*?>)/
+    var parts = text.split(reg);
     var currentDelay = 0.20;
     for (var i = 0; i < parts.length; i++) {
         var part = parts[i];
-        if (/(<.*?>|<\/.*?>)/.test(part)) {
+        if (reg.test(part)) {
             html += part;
         } else{
             for (var j = 0; j < part.length; j++) {
                 var char = part[j];
                 if (char === ' ') {
-                    html += `<span style="display: inline-block; width: ${parseFloat(size)*0.3}px;"></span>`;
+                    html += `<span style="display: inline-block;">&nbsp;</span>`;
                 } else {
                     html += `<span style="display: inline-block; transition-delay: ${currentDelay.toFixed(2)}s; opacity: 0; transform: translateX(10px);">${char}</span>`;
                     currentDelay += 0.03;
@@ -134,7 +146,7 @@ $('.each_animate').each(function (index, ele) {
         }
     }
     $(ele).html(html);
-});
+}
 
 $(document).on('click','.anchor',function () {
     lenis.scrollTo('#'+$(this).attr('data-anchor'))
