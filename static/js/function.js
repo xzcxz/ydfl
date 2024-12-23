@@ -115,23 +115,19 @@ $('.each_animate').each(function (index, ele) {
     var text = $(ele).html();
     var size = $(ele).css('font-size')
     var html = '';
-    var parts = text.split(/(<br\s*\/?>|<span.*?>|<\/span>)/);
+    var parts = text.split(/(<.*?>|<\/.*?>)/);
     var currentDelay = 0.20;
     for (var i = 0; i < parts.length; i++) {
         var part = parts[i];
-        if (part === '<br>' || part === '<br />') {
-            html += '<br>';
-        } else if (part.startsWith('<span')) {
+        if (/(<.*?>|<\/.*?>)/.test(part)) {
             html += part;
-        } else if (part === '</span>') {
-            html += part;
-        } else if (part) {
+        } else{
             for (var j = 0; j < part.length; j++) {
                 var char = part[j];
                 if (char === ' ') {
-                    html += `<div style="display: inline-block; width: ${parseFloat(size)*0.3}px;"></div>`;
+                    html += `<span style="display: inline-block; width: ${parseFloat(size)*0.3}px;"></span>`;
                 } else {
-                    html += `<div style="display: inline-block; transition-delay: ${currentDelay.toFixed(2)}s; opacity: 0; transform: translateX(10px);">${char}</div>`;
+                    html += `<span style="display: inline-block; transition-delay: ${currentDelay.toFixed(2)}s; opacity: 0; transform: translateX(10px);">${char}</span>`;
                     currentDelay += 0.03;
                 }
             }
