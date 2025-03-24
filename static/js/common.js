@@ -5,7 +5,7 @@ var AOS = {
             document.body.clientWidth > e.mobile ? perform() : execution()
             function perform() {
                 allAos[i].classList.add('aos-init')
-                var offset = allAos[i].getBoundingClientRect().top - document.documentElement.clientHeight + 150
+                var offset = allAos[i].getBoundingClientRect().top - document.documentElement.clientHeight
                 if (offset < 0) {
                     allAos[i].classList.add('aos-animate')
                 } else if (e.once !== true){
@@ -81,14 +81,14 @@ function formatNumberWithCommasAndDecimal(number, decimalPlaces,separator) {
 $('video:not(video[muted])').trigger('pause')
 
 function video_alert(e) {
+    $('.alert_video .joke .close').show()
+    var data_video = $(e).attr('data-video')
     var alert = $('.alert_video')
+    $('.alert_video .joke .video').html('<video src="'+ data_video +'">')
     var video = $('.alert_video .joke .video video')
-    var controls = $(e).find('video').attr('controls')
-    var loop = $(e).find('video').attr('loop')
-    $(video).attr('controls',controls)
-    $(video).attr('loop',loop)
+    $(video).attr('controls','')
+    $(video).attr('loop','')
     $(alert).addClass('video_active')
-    $(video).attr('src',$(e).find('video').attr('src'))
     $(video).trigger('play');
     if ($(e).is('.all')) {
         $(alert).addClass('all')
@@ -97,26 +97,27 @@ function video_alert(e) {
     }
 }
 
+
 function video_close() {
+    $('.alert_video .joke .close').hide()
     $('.alert_video').removeClass('video_active')
     $('.alert_video .joke .video video').trigger('pause');
     $('.alert_video .joke .item').removeClass('item_active')
+    $('.alert_video .joke .video').html('')
 }
 
 $(document).on('click','.alert_video .joke .close',function () {
     video_close()
 })
 
-$(document).on('click','.alert_video .mask',function () {
+$(document).on('click','.alert_video .black',function () {
     video_close()
 })
 
 var video_html = '';
 video_html+= `<div class="alert_video">
     <div class="joke">
-        <div class="video">
-            <video src=""></video>
-        </div>
+        <div class="video"></div>
         <div class="close">
             <svg t="1676432369827" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
                  p-id="2743" width="64" height="64">
@@ -125,10 +126,10 @@ video_html+= `<div class="alert_video">
             </svg>
         </div>
     </div>
-    <div class="mask"></div>
+    <div class="black"></div>
 </div>`
 
-if ($('*[onclick*="video_alert(this)"] video').length > 0) {
+if ($('*[onclick*="video_alert(this)"]').length > 0) {
     $('body').append(video_html)
 }
 
@@ -177,31 +178,45 @@ $('.text_effect').each(function (index,ele) {
     })
 })
 
-var magnets = document.querySelectorAll('.hover_button')
-for (let i = 0; i < magnets.length; i++) {
-    var speed = magnets[i].getAttribute('data-speed')
-    if (!speed) {
-        speed = 20
-    }
-    var strength = speed
-}
+// magnets
+var magnets = document.querySelectorAll('.hover_button');
 
-magnets.forEach( (magnet) => {
-    magnet.addEventListener('mousemove', moveMagnet );
-    magnet.addEventListener('mouseout', function(event) {
-        TweenMax.to( event.currentTarget, 1, {x: 0, y: 0, ease: Power4.easeOut})
-    } );
+magnets.forEach((magnet) => {
+    magnet.addEventListener('mousemove', moveMagnet);
+    $(this.parentNode).removeClass('not-active');
+    magnet.addEventListener('mouseleave', function (event) {
+        gsap.to(event.currentTarget, 1.5, {
+            x: 0,
+            y: 0,
+            ease: Elastic.easeOut
+        });
+        gsap.to($(this).find(".hover_text"), 1.5, {
+            x: 0,
+            y: 0,
+            ease: Elastic.easeOut
+        });
+    });
 });
 
+// Mouse move
 function moveMagnet(event) {
-    var magnetButton = event.currentTarget
-    var bounding = magnetButton.getBoundingClientRect()
+    var magnetButton = event.currentTarget;
+    var bounding = magnetButton.getBoundingClientRect();
+    var magnetsStrength = magnetButton.getAttribute("data-strength");
+    var magnetsStrengthText = magnetButton.getAttribute("data-strength-text");
 
-    TweenMax.to( magnetButton, 1, {
-        x: ((( event.clientX - bounding.left)/magnetButton.offsetWidth) - 0.5) * strength,
-        y: ((( event.clientY - bounding.top)/magnetButton.offsetHeight) - 0.5) * strength,
+    gsap.to(magnetButton, 1.5, {
+        x: (((event.clientX - bounding.left) / magnetButton.offsetWidth) - 0.5) * magnetsStrength,
+        y: (((event.clientY - bounding.top) / magnetButton.offsetHeight) - 0.5) * magnetsStrength,
+        rotate: "0.001deg",
         ease: Power4.easeOut
-    })
+    });
+    gsap.to($(this).find(".hover_text"), 1.5, {
+        x: (((event.clientX - bounding.left) / magnetButton.offsetWidth) - 0.5) * magnetsStrengthText,
+        y: (((event.clientY - bounding.top) / magnetButton.offsetHeight) - 0.5) * magnetsStrengthText,
+        rotate: "0.001deg",
+        ease: Power4.easeOut
+    });
 }
 
 

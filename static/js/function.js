@@ -6,8 +6,7 @@ var scrollTop = 0,
     body = document.querySelector('body'),
     header = document.querySelector('.header'),
     common_banner = document.querySelector('.common_banner'),
-    parallax = document.querySelector('.parallax'),
-    allOnce = false
+    parallax = document.querySelector('.parallax')
 
 // 滚动条初始化
 if (clientWidth > all_mobile) {
@@ -27,6 +26,8 @@ if (clientWidth > all_mobile) {
         var scrollTop = document.documentElement.scrollTop || document.body.scrollTop
         getScrollTop(scrollTop)
     })
+
+    getScrollTop(document.documentElement.scrollTop || document.body.scrollTop)
 }
 
 function pageInit() {
@@ -42,9 +43,10 @@ pageInit()
 
 // 滚动处理
 function getScrollTop(scrollTop) {
-    AOS.init({mobile: all_mobile, once: allOnce});
+    AOS.init({mobile: all_mobile, once: false});
     header ? scrollTop > 300 ? header.classList.add('on') : header.classList.remove('on') : ''
     parallax ? getTransform(parallax,scrollTop) : ''
+    getHorizontal('.box')
 }
 
 // anchor
@@ -57,15 +59,8 @@ function getAnchor() {
     }
 }
 
-function getTransform(a,b,end) {
-    if (end) {
-        b > end ? b = end : ''
-        if (b <= end) {
-            a.style.transform = `matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, ${b}, 0, 1)`;
-        }
-    }else{
-        a.style.transform = `matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, ${b}, 0, 1)`;
-    }
+function getTransform(a,b) {
+    a.style.transform = `matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, ${b}, 0, 1)`;
 }
 
 function clickDown(e) {
@@ -77,20 +72,34 @@ function clickDown(e) {
 
 // Horizontal
 function getHorizontal(ele) {
+    var speed = 0.6
     $(ele).each(function (i,e) {
         var height = ($(e).find('.x').width() - $(e).find('.wrap').width()) + clientHeight
         var start = $(e).position().top
         var end = (start + height) - clientHeight
+        console.log(height)
         if (height >= clientHeight) {
-            $(ele).css('height', height + 'px')
+            $(e).css('height', height + 'px')
         }
         if (scrollTop >= start && scrollTop <= end) {
-            $(e).find('.x').css('transform', 'translate3d(-' + (scrollTop - start) + 'px, 0px, 0px)')
+            gsap.to($(e).find('.x'), {
+                x: -(scrollTop - start),
+                duration: speed,
+                ease: 'power2.out',
+            })
         }else if (scrollTop <= start) {
-            $(e).find('.x').css('transform', 'translate3d(0px, 0px, 0px)')
+            gsap.to($(e).find('.x'), {
+                x: 0,
+                duration: speed,
+                ease: 'power2.out',
+            })
         }
         if (scrollTop >= end) {
-            $(e).find('.x').css('transform', 'translate3d(-'+ (height-clientHeight) +'px, 0px, 0px)')
+            gsap.to($(e).find('.x'), {
+                x: -(height-clientHeight) ,
+                duration: speed,
+                ease: 'power2.out',
+            })
         }
     })
 }
@@ -148,10 +157,12 @@ function each_animate(ele) {
     $(ele).html(html);
 }
 
-$(document).on('click','.anchor',function () {
-    lenis.scrollTo('#'+$(this).attr('data-anchor'))
-})
-
 function backTop() {
-    window.pageYOffset !== 0 ? lenis.scrollTo(0,{lerp:0.08}) : ''
+    if (clientWidth > all_mobile) {
+        window.pageYOffset !== 0 ? lenis.scrollTo(0,{lerp:0.08}) : ''
+    }else {
+        $('body,html').animate({
+            scrollTop: 0
+        })
+    }
 }

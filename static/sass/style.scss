@@ -14,10 +14,6 @@ body {
   font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif
 }
 
-html {
-  font-size: 62.5%
-}
-
 *, *::after, *::before {
   box-sizing: border-box
 }
@@ -67,6 +63,7 @@ table {
 [data-lenis-prevent]::-webkit-scrollbar-track{
   background: rgba(0,0,0,.1);
 }
+
 ._scroll_y {
   position: fixed;
   top: 0;
@@ -144,7 +141,7 @@ section.unset {
   height: 100%;
   top: 0;
   left: 0;
-  z-index: -1
+  z-index: -1;
 }
 
 .header {

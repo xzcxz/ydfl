@@ -11935,155 +11935,157 @@ var _gsScope = "undefined" != typeof module && module.exports && "undefined" != 
 
 // SplitText js end
 
-var Bar = document.createElement('div');
-Bar.className = '_scroll_y';
-Bar.innerHTML = '<div></div>';
-if (document.documentElement.clientWidth > 1024) {
-    document.body.appendChild(Bar);
-}
+window.addEventListener('load',function(){
+    if (document.documentElement.clientWidth > 1024) {
+        var Bar = document.createElement('div');
+        Bar.className = '_scroll_y';
+        Bar.innerHTML = '<div></div>';
 
-function updateScrollBarHeight() {
-    var scrollBarHeight = (window.innerHeight / document.documentElement.scrollHeight) * window.innerHeight;
-    customScrollBar.style.height = scrollBarHeight + 'px';
-}
+        document.body.appendChild(Bar);
 
-var customScrollBar = document.querySelector('._scroll_y div');
 
-var isDragging = false;
-var startY;
-var startScrollTop;
-var scrollSpeedMultiplier = 2;
-var hideTimer;
+        var customScrollBar = document.querySelector('._scroll_y div');
+        function updateScrollBarHeight() {
+            var scrollBarHeight = (window.innerHeight / document.documentElement.scrollHeight) * window.innerHeight;
+            customScrollBar.style.height = scrollBarHeight + 'px';
+        }
+        var isDragging = false;
+        var startY;
+        var startScrollTop;
+        var scrollSpeedMultiplier = 2;
+        var hideTimer;
 
-updateScrollBarHeight();
+        updateScrollBarHeight();
 
-window.addEventListener('scroll', function() {
-    var scrollPercentage = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+        window.addEventListener('scroll', function() {
+            var scrollPercentage = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
 
-    var scrollBarPosition = scrollPercentage * (window.innerHeight - customScrollBar.offsetHeight);
+            var scrollBarPosition = scrollPercentage * (window.innerHeight - customScrollBar.offsetHeight);
 
-    customScrollBar.style.transform = `translateY(${scrollBarPosition}px)`;
+            customScrollBar.style.transform = `translateY(${scrollBarPosition}px)`;
 
-    customScrollBar.style.opacity = 0.5;
+            customScrollBar.style.opacity = 0.5;
 
-    clearTimeout(hideTimer);
+            clearTimeout(hideTimer);
 
-    hideTimer = setTimeout(function() {
-        customScrollBar.style.opacity = 0;
-    }, 100);
-});
+            hideTimer = setTimeout(function() {
+                customScrollBar.style.opacity = 0;
+            }, 100);
+        });
 
-window.addEventListener('resize', function() {
-    updateScrollBarHeight();
-});
+        window.addEventListener('resize', function() {
+            updateScrollBarHeight();
+        });
 
-function disableTextSelection() {
-    document.body.style.userSelect = 'none';
-    document.body.style.webkitUserSelect = 'none';
-    document.body.style.mozUserSelect = 'none';
-}
+        function disableTextSelection() {
+            document.body.style.userSelect = 'none';
+            document.body.style.webkitUserSelect = 'none';
+            document.body.style.mozUserSelect = 'none';
+        }
 
-function enableTextSelection() {
-    document.body.style.userSelect = '';
-    document.body.style.webkitUserSelect = '';
-    document.body.style.mozUserSelect = '';
-}
+        function enableTextSelection() {
+            document.body.style.userSelect = '';
+            document.body.style.webkitUserSelect = '';
+            document.body.style.mozUserSelect = '';
+        }
 
-customScrollBar.addEventListener('mousedown', function(e) {
-    isDragging = true;
-    startY = e.clientY;
-    startScrollTop = window.scrollY;
-    customScrollBar.style.opacity = 1;
-    disableTextSelection();
-    // 禁止选中内容
-});
+        customScrollBar.addEventListener('mousedown', function(e) {
+            isDragging = true;
+            startY = e.clientY;
+            startScrollTop = window.scrollY;
+            customScrollBar.style.opacity = 1;
+            disableTextSelection();
+            // 禁止选中内容
+        });
 
-document.addEventListener('mousemove', function(e) {
-    if (isDragging) {
-        var deltaY = (e.clientY - startY) * scrollSpeedMultiplier;
-        var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-        var scrollTop = startScrollTop + deltaY * (scrollHeight / window.innerHeight);
+        document.addEventListener('mousemove', function(e) {
+            if (isDragging) {
+                var deltaY = (e.clientY - startY) * scrollSpeedMultiplier;
+                var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+                var scrollTop = startScrollTop + deltaY * (scrollHeight / window.innerHeight);
 
-        if (scrollTop < 0)
-            scrollTop = 0;
-        if (scrollTop > scrollHeight)
-            scrollTop = scrollHeight;
+                if (scrollTop < 0)
+                    scrollTop = 0;
+                if (scrollTop > scrollHeight)
+                    scrollTop = scrollHeight;
 
-        lenis.scrollTo(scrollTop);
+                lenis.scrollTo(scrollTop);
+            }
+        });
+
+        document.addEventListener('mouseup', function() {
+            if (isDragging) {
+                isDragging = false;
+                customScrollBar.style.opacity = 0.5;
+                enableTextSelection();
+            }
+        });
+
+        window.addEventListener('resize', updateScrollBarHeight);
+
+        window.addEventListener('scroll', function() {
+            if (!isDragging) {
+                var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+                var scrollPercentage = window.scrollY / scrollHeight;
+                var scrollBarPosition = scrollPercentage * (window.innerHeight - customScrollBar.offsetHeight);
+                customScrollBar.style.transform = `translateY(${scrollBarPosition}px)`;
+            }
+        });
+
+        updateScrollBarHeight();
+
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === ' ') {
+                event.preventDefault();
+                lenis.scrollTo(window.scrollY+1500);
+            }
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                lenis.scrollTo(window.scrollY+80);
+            }
+            if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                lenis.scrollTo(window.scrollY-80);
+            }
+
+            if (event.key === 'PageUp') {
+                event.preventDefault();
+                lenis.scrollTo(window.scrollY-3500);
+            }
+
+            if (event.key === 'PageDown') {
+                event.preventDefault();
+                lenis.scrollTo(window.scrollY+3500);
+            }
+        });
+        function handleScroll(event) {
+            let newScrollY = window.scrollY;
+
+            switch (event.key) {
+                case ' ':
+                    newScrollY += 1500;
+                    break;
+                case 'ArrowDown':
+                    newScrollY += 80;
+                    break;
+                case 'ArrowUp':
+                    newScrollY -= 80;
+                    break;
+                case 'PageUp':
+                    newScrollY -= 3500;
+                    break;
+                case 'PageDown':
+                    newScrollY += 3500;
+                    break;
+                default:
+                    return;
+            }
+
+            event.preventDefault();
+            lenis.scrollTo(newScrollY);
+        }
+
+        document.addEventListener('keydown', handleScroll);
     }
-});
-
-document.addEventListener('mouseup', function() {
-    if (isDragging) {
-        isDragging = false;
-        customScrollBar.style.opacity = 0.5;
-        enableTextSelection();
-    }
-});
-
-window.addEventListener('resize', updateScrollBarHeight);
-
-window.addEventListener('scroll', function() {
-    if (!isDragging) {
-        var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-        var scrollPercentage = window.scrollY / scrollHeight;
-        var scrollBarPosition = scrollPercentage * (window.innerHeight - customScrollBar.offsetHeight);
-        customScrollBar.style.transform = `translateY(${scrollBarPosition}px)`;
-    }
-});
-
-updateScrollBarHeight();
-
-
-document.addEventListener('keydown', function(event) {
-    if (event.key === ' ') {
-        event.preventDefault();
-        lenis.scrollTo(window.scrollY+1500);
-    }
-    if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        lenis.scrollTo(window.scrollY+80);
-    }
-    if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        lenis.scrollTo(window.scrollY-80);
-    }
-
-    if (event.key === 'PageUp') {
-        event.preventDefault();
-        lenis.scrollTo(window.scrollY-3500);
-    }
-
-    if (event.key === 'PageDown') {
-        event.preventDefault();
-        lenis.scrollTo(window.scrollY+3500);
-    }
-});
-function handleScroll(event) {
-    let newScrollY = window.scrollY;
-
-    switch (event.key) {
-        case ' ':
-            newScrollY += 1500;
-            break;
-        case 'ArrowDown':
-            newScrollY += 80;
-            break;
-        case 'ArrowUp':
-            newScrollY -= 80;
-            break;
-        case 'PageUp':
-            newScrollY -= 3500;
-            break;
-        case 'PageDown':
-            newScrollY += 3500;
-            break;
-        default:
-            return;
-    }
-
-    event.preventDefault();
-    lenis.scrollTo(newScrollY);
-}
-
-document.addEventListener('keydown', handleScroll);
+})
