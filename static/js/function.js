@@ -46,7 +46,6 @@ function getScrollTop(scrollTop) {
     AOS.init({mobile: all_mobile, once: false});
     header ? scrollTop > 300 ? header.classList.add('on') : header.classList.remove('on') : ''
     parallax ? getTransform(parallax,scrollTop) : ''
-    getHorizontal('.box')
 }
 
 // anchor
@@ -77,7 +76,6 @@ function getHorizontal(ele) {
         var height = ($(e).find('.x').width() - $(e).find('.wrap').width()) + clientHeight
         var start = $(e).position().top
         var end = (start + height) - clientHeight
-        console.log(height)
         if (height >= clientHeight) {
             $(e).css('height', height + 'px')
         }

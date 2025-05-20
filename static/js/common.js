@@ -335,3 +335,101 @@ function getLang(ele) {
 $(document).on('click', '.lang_mask .color,.lang_mask .box .close', function () {
     $('.lang_mask').removeClass('active')
 })
+
+
+function createMultipleScrollImageAnimations(configs) {
+    const controllers = [];
+    configs.forEach(config => {
+        const containers = document.querySelectorAll(config.containerSelector);
+        containers.forEach(container => {
+            const canvas = container.querySelector('canvas');
+            if (!canvas) {
+                console.warn('Canvas not found in container:', container);
+                return;
+            }
+            const context = canvas.getContext("2d");
+            const images = [];
+            const frameState = { frame: 0 };
+
+            const getImagePath = i =>
+                config.imagePath.replace('{index}', (i + 1).toString().padStart(3, '0'));
+
+            function setCanvasSize() {
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+                render();
+            }
+
+            function render() {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                const img = images[frameState.frame];
+                if (img && img.complete) {
+                    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            setCanvasSize();
+            window.addEventListener('resize', setCanvasSize);
+
+            for (let i = 0; i < config.frameCount; i++) {
+                const img = new Image();
+                img.src = getImagePath(i);
+                images.push(img);
+            }
+            images[0].onload = render;
+
+            const scrollTween = gsap.to(frameState, {
+                frame: config.frameCount - 1,
+                snap: "frame",
+                ease: "none",
+                paused: false,
+                scrollTrigger: {
+                    trigger: config.triggerSelector,
+                    start: "top top",
+                    end: `+=${config.scrollDistance}`,
+                    scrub: 0.5
+                },
+                onUpdate: render
+            });
+
+            function playAllFrames(duration = 2) {
+                scrollTween.pause();
+
+                gsap.to(frameState, {
+                    frame: config.frameCount - 1,
+                    snap: "frame",
+                    ease: "power1.inOut",
+                    duration,
+                    onUpdate: render,
+                });
+            }
+
+            controllers.push({
+                container,
+                playAllFrames
+            });
+        });
+    });
+
+    return controllers;
+}
+
+
+// const animations = createMultipleScrollImageAnimations([
+//     {
+//         containerSelector: '.images-canvas',
+//         imagePath: 'static/all/{index}.png',
+//         frameCount: 360,
+//         scrollDistance: 500,
+//         triggerSelector: '.box'
+//     },
+//     {
+//         containerSelector: '.images-canvas2',
+//         imagePath: 'static/all2/{index}.png',
+//         frameCount: 360,
+//         scrollDistance: 1000,
+//         triggerSelector: '.box2'
+//     }
+// ]);
+
+// animations[0].playAllFrames(1);
