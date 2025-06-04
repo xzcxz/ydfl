@@ -1,3 +1,30 @@
+//
+// var header = `
+//
+// `
+// if (document.querySelector('header')) {
+//     $('header').append(header)
+// }
+
+// var id = $('header[id]').attr('id')
+// console.log(id)
+// id ? $('.header .r .nav .nav_item').eq(id).addClass('on') : ''
+
+// var footer = `
+//
+// `
+// if (document.querySelector('footer')) {
+//     $('footer').append(footer)
+// }
+
+
+// var links = 'https://at.alicdn.com/t/c/font_4939521_m0px8u150f.css'
+// var link = document.createElement('link')
+// link.type = 'text/css'
+// link.rel = 'stylesheet'
+// link.href = links
+// document.head.appendChild(link)
+
 var AOS = {
     init: function (e) {
         var allAos = document.querySelectorAll('*[aos]')
