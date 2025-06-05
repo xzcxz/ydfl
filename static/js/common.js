@@ -354,12 +354,18 @@ if ($('*[onclick*="getLang(this)"]').length > 0) {
 }
 
 function getLang(ele) {
+    if (clientWidth>all_mobile) {
+        lenis.stop()
+    }
     $('.lang_mask').addClass('active')
     var lang = $(ele).find('template').html()
     $('.lang_mask .box .select .list').html(lang)
 }
 
 $(document).on('click', '.lang_mask .color,.lang_mask .box .close', function () {
+    if (clientWidth>all_mobile) {
+        lenis.start()
+    }
     $('.lang_mask').removeClass('active')
 })
 
