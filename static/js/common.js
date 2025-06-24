@@ -332,6 +332,10 @@ window.getDownBack = function (fn) {
         document.querySelectorAll('.down_pull .pull.on').forEach(p => p.classList.remove('on'));
     });
 })();
+// 使用方法
+// window.getDownBack(function (selectedText, pEl, dropdownEl) {
+    
+// });
 
 var lang_html = '';
 lang_html += `<div class="lang_mask">
