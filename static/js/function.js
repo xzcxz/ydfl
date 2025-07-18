@@ -10,7 +10,9 @@ var scrollTop = 0,
 
 // 滚动条初始化
 if (clientWidth > all_mobile) {
-    var lenis = new Lenis()
+    var lenis = new Lenis({
+        duration: 2
+    })
     lenis.on('scroll', (e) => {
         scrollTop = e.actualScroll
         getScrollTop(scrollTop)
@@ -54,12 +56,25 @@ function getAnchor() {
     var url = new URL(currentUrl);
     var idParameter = url.searchParams.get('scrollTo');
     if (idParameter) {
-        lenis.scrollTo('#'+idParameter)
+        if (clientWidth> all_mobile) {
+            lenis.scrollTo('#'+idParameter)
+        }else{
+            $('html,body').animate({
+                scrollTop: $('#'+idParameter).offset().top - 50
+            })
+        }
     }
 }
 
-function getTransform(a,b) {
-    a.style.transform = `matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, ${b}, 0, 1)`;
+var currentUrl = window.location.href;
+var url = new URL(currentUrl);
+var idParameter = url.searchParams.get('id');
+if (idParameter) {
+    console.log(idParameter);
+}
+
+function getTransform(ele,y) {
+    ele.style.transform = `matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, ${y}, 0, 1)`;
 }
 
 function clickDown(e) {

@@ -4923,12 +4923,12 @@ Not supports in Firefox and IE */
 }
 
 
-.each_animate:not(.unset) div {
+.each_animate:not(.unset) span {
     transition: 1s;
 }
 
 
-.each_animate.on div {
+.each_animate.on span {
     opacity: 1 !important;
     transform: translateX(0) !important;
 }
@@ -5117,8 +5117,68 @@ Not supports in Firefox and IE */
     color: #fff;
 }
 
+@media screen and (max-width: 1919px) {
+    .lang_mask .color{
+        backdrop-filter: blur(1.25vw);
+    }
+    .lang_mask .box{
+        width: 44.1666666667vw;
+        border-radius: 0.4166666667vw;
+        padding: 1.875vw 5.3125vw 3.0208333333vw;
+    }
+    .lang_mask .box .close{
+        right: 0.5208333333vw;
+        top: 0.5208333333vw;
+    }
+    .lang_mask .box .close svg{
+        width: 1.0416666667vw;
+    }
+    .lang_mask .box .title{
+        margin-bottom: 1.875vw;
+    }
+    .lang_mask .box .title h3{
+        font-size: 1.1458333333vw;
+    }
+    .lang_mask .box .list{
+        gap: 0.4166666667vw;
+    }
+    .lang_mask .box .list a{
+        height: 2.5vw;
+        border-radius: 0.2083333333vw;
+        padding: 0px 0.8333333333vw;
+    }
+    .lang_mask .box .list a p{
+        font-size: 0.625vw;
+    }
+}
 @media screen and (max-width: 1024px) {
-    .lang_mask {
-        display: none;
+    .lang_mask .box{
+        width: 90%;
+        border-radius: 8px;
+        padding: 45px 5%;
+    }
+    .lang_mask .box .title h3{
+        font-size: 18px;
+    }
+    .lang_mask .box .title{
+        margin-bottom: 30px;
+    }
+    .lang_mask .box .list {
+        gap: 10px;
+    }
+    .lang_mask .box .list a {
+        height: 40px;
+        border-radius: 5px;
+        padding: 0 10px;
+    }
+    .lang_mask .box .list a p{
+        font-size: 12px;
+    }
+    .lang_mask .box .close {
+        right: 17px;
+        top: 5%;
+    }
+    .lang_mask .box .close svg {
+        width: 20px;
     }
 }

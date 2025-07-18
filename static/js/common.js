@@ -1,24 +1,21 @@
-//
 // var header = `
 //
 // `
 // if (document.querySelector('header')) {
 //     $('header').append(header)
 // }
-
+//
 // var id = $('header[id]').attr('id')
-// console.log(id)
-// id ? $('.header .r .nav .nav_item').eq(id).addClass('on') : ''
-
+// id ? $('.header .r .nav .item').eq(id).addClass('on') : ''
+//
 // var footer = `
 //
 // `
 // if (document.querySelector('footer')) {
 //     $('footer').append(footer)
 // }
-
-
-// var links = 'https://at.alicdn.com/t/c/font_4939521_m0px8u150f.css'
+//
+// var links = ''
 // var link = document.createElement('link')
 // link.type = 'text/css'
 // link.rel = 'stylesheet'
@@ -148,7 +145,7 @@ video_html += `<div class="alert_video">
     <div class="joke">
         <div class="video"></div>
         <div class="close">
-            <svg t="1676432369827" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+            <svg t="1676432369827" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
                  p-id="2743" width="64" height="64">
                 <path d="M548.992 503.744L885.44 167.328a31.968 31.968 0 1 0-45.248-45.248L503.744 458.496 167.328 122.08a31.968 31.968 0 1 0-45.248 45.248l336.416 336.416L122.08 840.16a31.968 31.968 0 1 0 45.248 45.248l336.416-336.416L840.16 885.44a31.968 31.968 0 1 0 45.248-45.248L548.992 503.744z"
                       p-id="2744"></path>
@@ -195,11 +192,8 @@ $('.text_effect').each(function (index, ele) {
         ly = 20;
     }
     var text = $(ele).find('.appoint').text();
-    var html = '';
-    for (var i = 0; i < text.length; i++) {
-        html += '<div style="display: inline-block;">' + text[i] + '</div>';
-    }
-    $(ele).find('.appoint').html('<div class="fist">' + html + '</div> <div class="fist">' + html + '</div>');
+    $(ele).find('.appoint').html('<div class="fist">' + text + '</div> <div class="fist">' + text + '</div>');
+    new SplitText($(ele).find('.fist'), {type: "chars"});
     $(ele).find('.fist').each(function (i, e) {
         $(e).find('div').each(function (i, e) {
             var delay = i * ly;
@@ -334,7 +328,7 @@ window.getDownBack = function (fn) {
 })();
 // 使用方法
 // window.getDownBack(function (selectedText, pEl, dropdownEl) {
-    
+
 // });
 
 var lang_html = '';
@@ -365,6 +359,7 @@ function getLang(ele) {
     var lang = $(ele).find('template').html()
     $('.lang_mask .box .select .list').html(lang)
 }
+
 
 $(document).on('click', '.lang_mask .color,.lang_mask .box .close', function () {
     if (clientWidth>all_mobile) {
