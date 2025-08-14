@@ -5117,6 +5117,8 @@ Not supports in Firefox and IE */
     color: #fff;
 }
 
+
+
 @media screen and (max-width: 1919px) {
     .lang_mask .color{
         backdrop-filter: blur(1.25vw);
