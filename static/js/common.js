@@ -88,7 +88,13 @@ function animateCount(e) {
     });
 
     function showScore() {
-        scoreDisplay.innerHTML = formatNumberWithCommasAndDecimal(demo.score, automatic, array);
+        let formatted = formatNumberWithCommasAndDecimal(demo.score, automatic, array);
+        if (/^0\d+/.test(to)) {
+            while (formatted.length < to.length) {
+                formatted = "0" + formatted;
+            }
+        }
+        scoreDisplay.innerHTML = formatted;
     }
 }
 
