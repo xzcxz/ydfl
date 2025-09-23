@@ -337,6 +337,10 @@ window.getDownBack = function (fn) {
 
 // });
 
+var langText = '选择您的语言'
+if ($('html').attr('lang') === 'en') {
+    langText = 'Choose your language'
+}
 var lang_html = '';
 lang_html += `<div class="lang_mask">
     <div class="color"></div>
@@ -345,7 +349,7 @@ lang_html += `<div class="lang_mask">
             <svg t="1747300309545" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7975" width="28" height="28"><path d="M0 0h1024v1024H0z" fill="#FFFFFF" fill-opacity=".01" p-id="7976"></path><path d="M797.4912 183.0912a30.72 30.72 0 0 1 43.4688 43.4176l-614.4 614.4a30.72 30.72 0 0 1-43.4688-43.4176l614.4-614.4z" fill="#222222" p-id="7977"></path><path d="M183.0912 183.0912a30.72 30.72 0 0 1 43.4688 0l614.4 614.4a30.72 30.72 0 0 1-43.4688 43.4176l-614.4-614.4a30.72 30.72 0 0 1 0-43.4176z" fill="#222222" p-id="7978"></path></svg>
         </div>
         <div class="title">
-            <h3>选择您的语言</h3>
+            <h3>${langText}</h3>
         </div>
         <div class="select">
             <div class="list"></div>
