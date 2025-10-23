@@ -4291,6 +4291,7 @@ button.swiper-pagination-bullet {
     position: relative;
     z-index: 2;
     max-width: 90%;
+    min-width: 900px;
 }
 
 .alert_video .joke .video {
