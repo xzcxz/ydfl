@@ -11588,33 +11588,15 @@ window.addEventListener('load',function(){
 
         updateScrollBarHeight();
 
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === ' ') {
-                event.preventDefault();
-                lenis.scrollTo(window.scrollY+1500);
-            }
-            if (event.key === 'ArrowDown') {
-                event.preventDefault();
-                lenis.scrollTo(window.scrollY+80);
-            }
-            if (event.key === 'ArrowUp') {
-                event.preventDefault();
-                lenis.scrollTo(window.scrollY-80);
-            }
-
-            if (event.key === 'PageUp') {
-                event.preventDefault();
-                lenis.scrollTo(window.scrollY-3500);
-            }
-
-            if (event.key === 'PageDown') {
-                event.preventDefault();
-                lenis.scrollTo(window.scrollY+3500);
-            }
-        });
         function handleScroll(event) {
             let newScrollY = window.scrollY;
+            const activeEl = document.activeElement;
+            const isTyping =
+                activeEl.tagName === 'INPUT' ||
+                activeEl.tagName === 'TEXTAREA' ||
+                activeEl.isContentEditable;
+
+            if (isTyping) return;
 
             switch (event.key) {
                 case ' ':
