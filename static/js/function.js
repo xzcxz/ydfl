@@ -145,7 +145,7 @@ $('.each_animate').each(function (index, ele) {
 });
 
 function each_animate(ele) {
-    var text = $(ele).html();
+    var text = $(ele).text();
     var html = '';
     text = text.replace(/>\s+</g, '><').trim()
     var reg = /(<.*?>|<\/.*?>)/
