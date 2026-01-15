@@ -294,48 +294,48 @@ if (d) {
     })
 }
 
+(function ($) {
+    function initDownPull(selector) {
+        var $root = selector ? $(selector) : $(document)
+        $root.find('.down_pull .pull_list').each(function () {
+            var $first = $(this).find('p').first()
+            $first.addClass('disabled')
+        })
+        $root.on('click.downPull', '.down_pull', function (e) {
+            e.stopPropagation()
 
-window.downPullSelectCallback = null;
-window.getDownBack = function (fn) {
-    if (typeof fn === 'function') {
-        window.downPullSelectCallback = fn;
+            var $wrap = $(this)
+            $('.down_pull').not($wrap).removeClass('on')
+            $wrap.toggleClass('on')
+        })
+        $root.on('click.downPull', '.down_pull .pull_list p', function (e) {
+            e.stopPropagation()
+            var $item = $(this)
+            if ($item.hasClass('disabled')) return
+            var text = $item.text()
+            var $wrap = $item.closest('.down_pull')
+            $item.addClass('on').siblings().removeClass('on')
+            $wrap.find('.txt').text(text)
+            $wrap.find('.down-input').val(text)
+            $wrap.removeClass('on')
+            $wrap.trigger('down:change', {
+                value: text,
+                index: $item.index()
+            })
+        })
+        $(document).on('click.downPull', function () {
+            $('.down_pull').removeClass('on')
+        })
     }
-};
-(function () {
-    const downPulls = document.querySelectorAll('.down_pull');
-    downPulls.forEach(dropdown => {
-        const txtEl = dropdown.querySelector('.txt');
-        const pullEl = dropdown.querySelector('.pull');
-        const options = pullEl.querySelectorAll('p');
-        dropdown.addEventListener('click', function (e) {
-            e.stopPropagation();
-            document.querySelectorAll('.down_pull .pull').forEach(p => {
-                if (p !== pullEl) p.classList.remove('on');
-            });
-            pullEl.classList.toggle('on');
-        });
-        options.forEach(option => {
-            option.addEventListener('click', function (e) {
-                e.stopPropagation();
-                const selectedText = this.textContent;
-                txtEl.textContent = selectedText;
-                options.forEach(p => p.classList.remove('on'));
-                this.classList.add('on');
-                pullEl.classList.remove('on');
-                if (typeof window.downPullSelectCallback === 'function') {
-                    window.downPullSelectCallback(selectedText, this, dropdown);
-                }
-            });
-        });
-    });
-    document.addEventListener('click', function () {
-        document.querySelectorAll('.down_pull .pull.on').forEach(p => p.classList.remove('on'));
-    });
-})();
-// 使用方法
-// window.getDownBack(function (selectedText, pEl, dropdownEl) {
+    window.initDownPull = initDownPull
+})(jQuery)
 
-// });
+
+initDownPull()
+
+// $('.down_pull').on('down:change', function (e, data) {
+//     console.log(data.value)
+// })
 
 var langText = '选择您的语言'
 if ($('html').attr('lang') === 'en') {
