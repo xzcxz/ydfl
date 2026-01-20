@@ -316,13 +316,16 @@ if (d) {
 (function ($) {
     function initDownPull(selector) {
         var $root = selector ? $(selector) : $(document)
-        $root.find('.down_pull .pull_list').each(function () {
-            var $first = $(this).find('p').first()
+        $root.find('.down_pull').each(function () {
+            var $wrap = $(this)
+            var $first = $wrap.find('.pull_list p').first()
             $first.addClass('disabled')
+            if (!$wrap.data('initial-text')) {
+                $wrap.data('initial-text', $wrap.find('.txt').text())
+            }
         })
         $root.on('click.downPull', '.down_pull', function (e) {
             e.stopPropagation()
-
             var $wrap = $(this)
             $('.down_pull').not($wrap).removeClass('on')
             $wrap.toggleClass('on')
@@ -330,9 +333,12 @@ if (d) {
         $root.on('click.downPull', '.down_pull .pull_list p', function (e) {
             e.stopPropagation()
             var $item = $(this)
-            if ($item.hasClass('disabled')) return
-            var text = $item.text()
             var $wrap = $item.closest('.down_pull')
+            if ($item.index() === 0) {
+                resetDownPull($wrap)
+                return
+            }
+            var text = $item.text()
             $item.addClass('on').siblings().removeClass('on')
             $wrap.find('.txt').text(text)
             $wrap.find('.down-input').val(text)
@@ -346,9 +352,26 @@ if (d) {
             $('.down_pull').removeClass('on')
         })
     }
+    function resetDownPull($wrap) {
+        var initialText = $wrap.data('initial-text') || ''
+        $wrap.find('.txt').text(initialText)
+        $wrap.find('.down-input').val('')
+        $wrap.find('.pull_list p').removeClass('on')
+        $wrap.removeClass('on')
+        $wrap.trigger('down:change', {
+            value: '',
+            index: 0
+        })
+    }
+    function clearDownPull(selector) {
+        var $wraps = selector ? $(selector) : $('.down_pull')
+        $wraps.each(function () {
+            resetDownPull($(this))
+        })
+    }
     window.initDownPull = initDownPull
+    window.clearDownPull = clearDownPull
 })(jQuery)
-
 
 initDownPull()
 
