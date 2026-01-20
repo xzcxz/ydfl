@@ -4291,7 +4291,7 @@ button.swiper-pagination-bullet {
     position: relative;
     z-index: 2;
     max-width: 90%;
-    min-width: 900px;
+    min-width: 1000px;
 }
 
 .alert_video .joke .video {
@@ -4354,6 +4354,12 @@ button.swiper-pagination-bullet {
     object-fit: cover;
 }
 
+@media screen and (max-width: 1366px) {
+    .alert_video .joke{
+        min-width: unset;
+    }
+}
+
 @media screen and (max-width: 1024px) {
     .alert_video .joke {
         width: 90%;
@@ -4367,6 +4373,7 @@ button.swiper-pagination-bullet {
 
     .alert_video .joke .video {
         height: auto;
+        min-height: 400px;
     }
 }
 

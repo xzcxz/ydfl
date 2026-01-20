@@ -1,6 +1,6 @@
 // 全局变量
 var scrollTop = 0,
-    all_mobile = 1024,
+    all_mobile = 768,
     clientWidth = document.documentElement.clientWidth,
     clientHeight = document.documentElement.clientHeight,
     body = document.querySelector('body'),
@@ -8,8 +8,7 @@ var scrollTop = 0,
     common_banner = document.querySelector('.common_banner'),
     parallax = document.querySelector('.parallax')
 
-// 滚动条初始化
-if (clientWidth > all_mobile) {
+if (!isMobile()) {
     var lenis = new Lenis({
         duration: 2
     })
@@ -28,7 +27,6 @@ if (clientWidth > all_mobile) {
         var scrollTop = document.documentElement.scrollTop || document.body.scrollTop
         getScrollTop(scrollTop)
     })
-
     getScrollTop(document.documentElement.scrollTop || document.body.scrollTop)
 }
 
@@ -46,7 +44,7 @@ pageInit()
 // 滚动处理
 function getScrollTop(scrollTop) {
     AOS.init({mobile: all_mobile, once: false});
-    header ? scrollTop > 300 ? header.classList.add('on') : header.classList.remove('on') : ''
+    header ? scrollTop > 200 ? header.classList.add('on') : header.classList.remove('on') : ''
     parallax ? getTransform(parallax,scrollTop) : ''
 }
 
@@ -56,13 +54,15 @@ function getAnchor() {
     var url = new URL(currentUrl);
     var idParameter = url.searchParams.get('scrollTo');
     if (idParameter) {
-        if (clientWidth> all_mobile) {
-            lenis.scrollTo('#'+idParameter)
-        }else{
-            $('html,body').animate({
-                scrollTop: $('#'+idParameter).offset().top - 50
-            })
-        }
+        setTimeout(function () {
+            if (!isMobile()) {
+                lenis.scrollTo('#'+idParameter)
+            }else {
+                $('html,body').animate({
+                    scrollTop: $('#'+idParameter).offset().top
+                })
+            }
+        },300)
     }
 }
 
@@ -78,10 +78,10 @@ function getTransform(ele,y) {
 }
 
 function clickDown(e) {
-    $(e).parent().toggleClass('on')
-    $(e).parent().siblings().removeClass('on')
+    $(e).parents('.item').toggleClass('on')
+    $(e).parents('.item').siblings().removeClass('on')
     $(e).siblings().stop().slideToggle(300)
-    $(e).parent().siblings().find('.hide').slideUp(300)
+    $(e).parents('.item').siblings().find('.hide').slideUp(300)
 }
 
 // Horizontal
@@ -171,7 +171,7 @@ function each_animate(ele) {
 }
 
 function backTop() {
-    if (clientWidth > all_mobile) {
+    if (!isMobile()) {
         window.pageYOffset !== 0 ? lenis.scrollTo(0,{lerp:0.08}) : ''
     }else {
         $('body,html').animate({

@@ -22,12 +22,21 @@
 // link.href = links
 // document.head.appendChild(link)
 
+function isMobile() {
+    return (
+        /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) ||
+        (
+            window.matchMedia('(max-width: 768px)').matches &&
+            navigator.maxTouchPoints > 0
+        )
+    );
+}
+
 var AOS = {
     init: function (e) {
         var allAos = document.querySelectorAll('*[aos]')
         for (let i = 0; i < allAos.length; i++) {
-            document.body.clientWidth > e.mobile ? perform() : execution()
-
+            !isMobile() ? perform() : execution()
             function perform() {
                 allAos[i].classList.add('aos-init')
                 var offset = allAos[i].getBoundingClientRect().top - document.documentElement.clientHeight
@@ -114,6 +123,11 @@ function formatNumberWithCommasAndDecimal(number, decimalPlaces, separator) {
 $('video:not(video[muted])').trigger('pause')
 
 function video_alert(e) {
+    if (!isMobile()) {
+        lenis.stop()
+    }else {
+        $('body,html').css('overflow','hidden')
+    }
     $('.alert_video .joke .close').show()
     var data_video = $(e).attr('data-video')
     var alert = $('.alert_video')
@@ -131,6 +145,11 @@ function video_alert(e) {
 }
 
 function video_close() {
+    if (!isMobile()) {
+        lenis.start()
+    }else {
+        $('body,html').css('overflow','unset')
+    }
     $('.alert_video .joke .close').hide()
     $('.alert_video').removeClass('video_active')
     $('.alert_video .joke .video video').trigger('pause');
@@ -337,9 +356,12 @@ initDownPull()
 //     console.log(data.value)
 // })
 
-var langText = '选择您的语言'
-if ($('html').attr('lang') === 'en') {
-    langText = 'Choose your language'
+var langText = $('*[onclick="getLang(this)"]').attr('data-text')
+if(!langText) {
+    langText = '选择您的语言'
+    if ($('html').attr('lang') === 'en') {
+        langText = 'Choose your language'
+    }
 }
 var lang_html = '';
 lang_html += `<div class="lang_mask">
@@ -362,22 +384,24 @@ if ($('*[onclick*="getLang(this)"]').length > 0) {
 }
 
 function getLang(ele) {
-    if (clientWidth>all_mobile) {
+    if (!isMobile()) {
         lenis.stop()
+    }else {
+        $('body,html').css('overflow','hidden')
     }
     $('.lang_mask').addClass('active')
     var lang = $(ele).find('template').html()
     $('.lang_mask .box .select .list').html(lang)
 }
 
-
 $(document).on('click', '.lang_mask .color,.lang_mask .box .close', function () {
-    if (clientWidth>all_mobile) {
+    if (!isMobile()) {
         lenis.start()
+    }else {
+        $('body,html').css('overflow','unset')
     }
     $('.lang_mask').removeClass('active')
 })
-
 
 function createMultipleScrollImageAnimations(configs) {
     const controllers = [];
@@ -394,7 +418,7 @@ function createMultipleScrollImageAnimations(configs) {
             const frameState = { frame: 0 };
 
             const getImagePath = i =>
-                config.imagePath.replace('{index}', (i + 1).toString().padStart(3, '0'));
+                config.imagePath.replace('{index}', (i + 1).toString().padStart(1, '0'));
 
             function setCanvasSize() {
                 canvas.width = container.clientWidth;
@@ -406,7 +430,26 @@ function createMultipleScrollImageAnimations(configs) {
                 context.clearRect(0, 0, canvas.width, canvas.height);
                 const img = images[frameState.frame];
                 if (img && img.complete) {
-                    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const canvasRatio = canvas.width / canvas.height;
+                    const imgRatio = img.width / img.height;
+
+                    let drawWidth, drawHeight, offsetX, offsetY;
+
+                    if (imgRatio > canvasRatio) {
+                        // 图片更宽，裁掉左右
+                        drawHeight = canvas.height;
+                        drawWidth = img.width * (canvas.height / img.height);
+                        offsetX = (canvas.width - drawWidth) / 2;
+                        offsetY = 0;
+                    } else {
+                        // 图片更高，裁掉上下
+                        drawWidth = canvas.width;
+                        drawHeight = img.height * (canvas.width / img.width);
+                        offsetX = 0;
+                        offsetY = (canvas.height - drawHeight) / 2;
+                    }
+
+                    context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
                 }
             }
 
@@ -455,7 +498,6 @@ function createMultipleScrollImageAnimations(configs) {
 
     return controllers;
 }
-
 
 // const animations = createMultipleScrollImageAnimations([
 //     {
