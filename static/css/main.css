@@ -4958,6 +4958,15 @@ Not supports in Firefox and IE */
     pointer-events: none;
 }
 
+.down_pull .txt {
+    color: #999;
+    cursor: pointer;
+}
+
+.down_pull.selected .txt {
+    color: #000;
+}
+
 .down_pull.on .pull {
     pointer-events: auto;
 }

@@ -343,6 +343,7 @@ if (d) {
             $wrap.find('.txt').text(text)
             $wrap.find('.down-input').val(text)
             $wrap.removeClass('on')
+            $wrap.addClass('selected')
             $wrap.trigger('down:change', {
                 value: text,
                 index: $item.index()
@@ -358,6 +359,7 @@ if (d) {
         $wrap.find('.down-input').val('')
         $wrap.find('.pull_list p').removeClass('on')
         $wrap.removeClass('on')
+        $wrap.removeClass('selected')
         $wrap.trigger('down:change', {
             value: '',
             index: 0
