@@ -32,6 +32,7 @@ function isMobile() {
     );
 }
 
+
 var AOS = {
     init: function (e) {
         var allAos = document.querySelectorAll('*[aos]')
@@ -371,14 +372,35 @@ if (d) {
             resetDownPull($(this))
         })
     }
+    function setDownPull($wrap, options) {
+        var $items = $wrap.find('.pull_list p')
+        if (options.index != null && $items.eq(options.index).length) {
+            $items.eq(options.index).trigger('click')
+            return
+        }
+        if (options.value) {
+            $items.each(function () {
+                if ($(this).text() === options.value) {
+                    $(this).trigger('click')
+                    return false
+                }
+            })
+        }
+    }
     window.initDownPull = initDownPull
     window.clearDownPull = clearDownPull
+    window.setDownPull = setDownPull
 })(jQuery)
 
 initDownPull()
-
 // $('.down_pull').on('down:change', function (e, data) {
 //     console.log(data.value)
+// })
+// setDownPull($('.down_pull'), {
+//     value: ''
+// })
+// setDownPull($('.down_pull'), {
+//     index: 2
 // })
 
 var langText = $('*[onclick="getLang(this)"]').attr('data-text')
