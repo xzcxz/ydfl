@@ -319,11 +319,17 @@ if (d) {
         var $root = selector ? $(selector) : $(document)
         $root.find('.down_pull').each(function () {
             var $wrap = $(this)
-            var $first = $wrap.find('.pull_list p').first()
-            $first.addClass('disabled')
+            var $list = $wrap.find('.pull_list')
+            var noPlaceholder = $wrap.data('no-placeholder') === true
+            if (!noPlaceholder) {
+                if ($list.find('p.placeholder').length === 0) {
+                    $('<p class="placeholder disabled">请选择</p>').prependTo($list)
+                }
+            }
             if (!$wrap.data('initial-text')) {
                 $wrap.data('initial-text', $wrap.find('.txt').text())
             }
+            applySelectedFromHtml($wrap)
         })
         $root.on('click.downPull', '.down_pull', function (e) {
             e.stopPropagation()
@@ -335,7 +341,8 @@ if (d) {
             e.stopPropagation()
             var $item = $(this)
             var $wrap = $item.closest('.down_pull')
-            if ($item.index() === 0) {
+            var hasPlaceholder = !$wrap.data('no-placeholder')
+            if (hasPlaceholder && $item.index() === 0) {
                 resetDownPull($wrap)
                 return
             }
@@ -343,8 +350,7 @@ if (d) {
             $item.addClass('on').siblings().removeClass('on')
             $wrap.find('.txt').text(text)
             $wrap.find('.down-input').val(text)
-            $wrap.removeClass('on')
-            $wrap.addClass('selected')
+            $wrap.removeClass('on').addClass('selected')
             $wrap.trigger('down:change', {
                 value: text,
                 index: $item.index()
@@ -354,13 +360,25 @@ if (d) {
             $('.down_pull').removeClass('on')
         })
     }
+    function applySelectedFromHtml($wrap) {
+        var $selected = $wrap.find('.pull_list p.on').first()
+        if (!$selected.length) return
+        if ($selected.index() === 0) return
+        var text = $selected.text()
+        $wrap.find('.txt').text(text)
+        $wrap.find('.down-input').val(text)
+        $wrap.addClass('selected')
+        $wrap.trigger('down:change', {
+            value: text,
+            index: $selected.index()
+        })
+    }
     function resetDownPull($wrap) {
         var initialText = $wrap.data('initial-text') || ''
         $wrap.find('.txt').text(initialText)
         $wrap.find('.down-input').val('')
         $wrap.find('.pull_list p').removeClass('on')
-        $wrap.removeClass('on')
-        $wrap.removeClass('selected')
+        $wrap.removeClass('on selected')
         $wrap.trigger('down:change', {
             value: '',
             index: 0
@@ -393,6 +411,7 @@ if (d) {
 })(jQuery)
 
 initDownPull()
+
 // $('.down_pull').on('down:change', function (e, data) {
 //     console.log(data.value)
 // })
