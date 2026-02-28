@@ -338,18 +338,22 @@ if (d) {
         $root.on('click.downPull', '.down_pull .pull_list p', function (e) {
             e.stopPropagation()
             var $item = $(this)
+            var parentAll = $item.parents('.down_pull')
             var $wrap = $item.closest('.down_pull')
             if ($item.hasClass('placeholder')) {
                 resetDownPull($wrap)
                 return
             }
             var text = $item.text()
+            var index = $item.prevAll('p:not(.placeholder)').length
             $item.addClass('on').siblings().removeClass('on')
             $wrap.find('.txt').text(text)
             $wrap.find('.down-input').val(text)
             $wrap.removeClass('on').addClass('selected')
             $wrap.trigger('down:change', {
-                value: text
+                value: text,
+                index: index,
+                ele: parentAll
             })
         })
         $(document).on('click.downPull', function () {
