@@ -24,11 +24,9 @@
 
 function isMobile() {
     return (
-        /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) ||
-        (
-            window.matchMedia('(max-width: 768px)').matches &&
-            navigator.maxTouchPoints > 0
-        )
+        ( /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) ||
+            (window.matchMedia('(max-width: 768px)').matches && navigator.maxTouchPoints > 0) ) &&
+        window.innerWidth <= 768
     );
 }
 
