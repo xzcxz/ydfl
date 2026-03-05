@@ -119,18 +119,24 @@ function getHorizontal(ele) {
 
 // animateText
 function Text() {
-    $('[animateText]').each(function (i,e) {
-        let split = new SplitText(e, {type: "chars"});
-        var delay = e.getAttribute('data-delay')
-        delay === null ? delay = 0.04 : delay
-        gsap.from(split.chars, {
+    $('[animateText]').each(function (i, e) {
+        let allChars = [];
+        $(e).find('*').each(function (_, el){
+            if (el.children.length) return;
+            let split = new SplitText(el, { type: "chars" });
+            allChars.push(...split.chars);
+        });
+        gsap.from(allChars, {
             autoAlpha: 0,
-            // rotationX: -90,
-            x: 10,
-            stagger: delay,
+            rotationX: -90,
             duration: 1,
-        })
-    })
+            stagger: {
+                each: 0.03,
+                from: "start"
+            }
+        });
+
+    });
 }
 
 $('.each_animate').each(function (index, ele) {
