@@ -11524,7 +11524,7 @@ window.addEventListener('load',function(){
 
             hideTimer = setTimeout(function() {
                 customScrollBar.style.opacity = 0;
-            }, 100);
+            }, 300);
         });
 
         window.addEventListener('resize', function() {
