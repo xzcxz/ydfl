@@ -122,7 +122,6 @@ function Text() {
     $('[animateText]').each(function (i, e) {
         let allChars = [];
         $(e).find('*').each(function (_, el){
-            if (el.children.length) return;
             let split = new SplitText(el, { type: "chars" });
             allChars.push(...split.chars);
         });
