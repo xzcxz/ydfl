@@ -4394,9 +4394,6 @@ button.swiper-pagination-bullet {
     overflow: hidden;
 }
 
-.text_effect .fist div {
-    min-width: 5px;
-}
 
 .text_effect .fist:nth-child(2) {
     position: absolute;
@@ -4409,7 +4406,6 @@ button.swiper-pagination-bullet {
 
 .text_effect .fist:nth-child(2) div {
     transform: translate3d(0, 101%, 0);
-    min-width: 5px;
     opacity: 0;
 }
 
