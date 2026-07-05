@@ -6,6 +6,7 @@ var scrollTop = 0,
     body = document.querySelector('body'),
     header = document.querySelector('.header'),
     common_banner = document.querySelector('.common_banner'),
+    aside = document.querySelector('.aside'),
     parallax = document.querySelector('.parallax')
 
 if (!isMobile()) {
@@ -44,7 +45,8 @@ pageInit()
 // 滚动处理
 function getScrollTop(scrollTop) {
     AOS.init({mobile: all_mobile, once: false});
-    header ? scrollTop > 200 ? header.classList.add('on') : header.classList.remove('on') : ''
+    header ? scrollTop > 20 ? header.classList.add('on') : header.classList.remove('on') : ''
+    aside ? scrollTop > clientHeight ? aside.classList.add('show') : aside.classList.remove('show') : ''
     parallax ? getTransform(parallax,scrollTop) : ''
 }
 
@@ -127,7 +129,7 @@ function Text() {
         });
         gsap.from(allChars, {
             autoAlpha: 0,
-            rotationX: -90,
+            x: 15,
             duration: 1,
             stagger: {
                 each: 0.03,
@@ -184,3 +186,39 @@ function backTop() {
         })
     }
 }
+
+
+if (window.addEventListener)
+    window.addEventListener('DOMMouseScroll', wheel, false);
+window.onmousewheel = document.onmousewheel = wheel;
+function wheel(event){
+    var delta = 0;
+    if (!event) event = window.event;
+    if (event.wheelDelta) {
+        delta = event.wheelDelta/120;
+        if (window.opera) delta = -delta;
+    } else if (event.detail) {
+        delta = -event.detail/3;
+    }
+    if (delta)
+        handle(delta);
+}
+function handle(delta) {
+    if (delta <0){
+        $('.header').addClass('hide')
+    }else{
+        $('.header').removeClass('hide')
+    }
+
+}
+
+$('.header .header_r .search').click(function (e) {
+    e.stopPropagation()
+    $('.header .search_box').addClass('show');
+})
+$('.header .search_box').click(function (e) {
+    e.stopPropagation()
+})
+$('body').click(function () {
+    $('.header .search_box').removeClass('show');
+})

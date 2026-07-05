@@ -1,0 +1,593 @@
+.common_banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.common_banner .banner_swiper {
+  width: 80vw;
+}
+.common_banner .banner_swiper:after {
+  content: "";
+  width: 2.5520833333vw;
+  height: 0.9375vw;
+  background: #FFFFFF;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.common_banner .banner_swiper:before {
+  content: "";
+  width: 0.9375vw;
+  height: 2.6041666667vw;
+  background: #FFFFFF;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.common_banner .banner_swiper .swiper-slide .slide_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_l {
+  width: 34.7395833333vw;
+  opacity: 0;
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_l .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 1.3020833333vw;
+  color: #FFFFFF;
+  line-height: 1.9791666667vw;
+  opacity: 0;
+  transform: translateY(1.0416666667vw);
+  transition: 0.6s;
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_l .h5:hover {
+  color: #DA251C;
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_l .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1;
+  margin: 0.7291666667vw 0 1.8229166667vw;
+  opacity: 0;
+  transform: translateY(1.0416666667vw);
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_l .p {
+  font-family: "Microsoft YaHei";
+  font-size: 0.7291666667vw;
+  color: #CCCCCC;
+  line-height: 1.3020833333vw;
+  text-align: justify;
+  opacity: 0;
+  transform: translateY(1.0416666667vw);
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_r {
+  width: 40.1041666667vw;
+  height: 23.4895833333vw;
+  border-radius: 0.625vw;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(1.0416666667vw);
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_r img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: 2s;
+}
+.common_banner .banner_swiper .swiper-slide .slide_box .slide_r:hover img {
+  transform: scale(1.1);
+}
+.common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_l {
+  opacity: 1;
+}
+.common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_l .h5, .common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_l .date, .common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_l .p {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 0.6s;
+}
+.common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_l .date {
+  transition-delay: 0.1s;
+}
+.common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_l .p {
+  transition-delay: 0.2s;
+}
+.common_banner .banner_swiper .swiper-slide.swiper-slide-active .slide_box .slide_r {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 0.6s;
+}
+.common_banner .banner_swiper .swiper-pagination {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625vw;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+}
+.common_banner .banner_swiper .swiper-pagination .swiper-pagination-bullet {
+  width: 0.5729166667vw;
+  height: 0.5729166667vw;
+  background: #FFFFFF;
+  border-radius: 50%;
+  display: block;
+  margin: 0;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: 0.6s;
+}
+.common_banner .banner_swiper .swiper-pagination .swiper-pagination-bullet:hover, .common_banner .banner_swiper .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+.sec1 {
+  padding: 2.5520833333vw 10.0520833333vw 6.9791666667vw;
+}
+.sec1 .wrap .sec1_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3.4375vw;
+}
+.sec1 .wrap .sec1_top .title {
+  font-family: "SourceHanSans CN m";
+  font-weight: 500;
+  font-size: 1.6666666667vw;
+  color: #000000;
+}
+.sec1 .wrap .sec1_top .more .common_btn {
+  background: #F5F5F5;
+}
+.sec1 .wrap .sec1_top .more .common_btn p {
+  color: #333333;
+}
+.sec1 .wrap .box {
+  display: flex;
+  justify-content: space-between;
+}
+.sec1 .wrap .box .l_box {
+  width: 45.3125vw;
+}
+.sec1 .wrap .box .l_box .item {
+  display: block;
+  width: 100%;
+  height: 27.7083333333vw;
+  border-radius: 0.625vw;
+  overflow: hidden;
+  position: relative;
+}
+.sec1 .wrap .box .l_box .item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 2s;
+}
+.sec1 .wrap .box .l_box .item .item_bottom {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  padding: 0 1.9270833333vw 2.1875vw;
+}
+.sec1 .wrap .box .l_box .item .item_bottom .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 1.0416666667vw;
+  color: #FFFFFF;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 100;
+}
+.sec1 .wrap .box .l_box .item .item_bottom .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: #FFFFFF;
+  margin: 0.9375vw 0 0;
+  line-height: 1;
+}
+.sec1 .wrap .box .l_box .item:hover img {
+  transform: scale(1.1);
+}
+.sec1 .wrap .box .r_box {
+  width: 33.0729166667vw;
+}
+.sec1 .wrap .box .r_box .item {
+  display: block;
+  width: 100%;
+}
+.sec1 .wrap .box .r_box .item .item_box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.3020833333vw 0;
+  gap: 1.5625vw;
+  transition: 0.6s;
+  box-shadow: 0.9375vw 0.3645833333vw 2.7083333333vw 0.3645833333vw rgba(0, 0, 0, 0);
+  border-radius: 0.625vw;
+}
+.sec1 .wrap .box .r_box .item .item_box .img {
+  width: 11.9791666667vw;
+  height: 7.34375vw;
+  overflow: hidden;
+  position: relative;
+  border-radius: 0.625vw;
+}
+.sec1 .wrap .box .r_box .item .item_box .img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 2s;
+}
+.sec1 .wrap .box .r_box .item .item_box .item_l {
+  width: 16.1458333333vw;
+}
+.sec1 .wrap .box .r_box .item .item_box .item_l .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 0.8854166667vw;
+  color: #333333;
+  line-height: 1.4583333333vw;
+  font-weight: 100;
+  margin-bottom: 1.0416666667vw;
+}
+.sec1 .wrap .box .r_box .item .item_box .item_l .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: #333333;
+  line-height: 1;
+}
+.sec1 .wrap .box .r_box .item .item_box:hover {
+  box-shadow: 0.9375vw 0.3645833333vw 2.7083333333vw 0.3645833333vw rgba(0, 0, 0, 0.18);
+  padding: 1.3020833333vw 1.3020833333vw;
+}
+.sec1 .wrap .box .r_box .item .item_box:hover .img img {
+  transform: scale(1.1);
+}
+
+.sec2 {
+  background: #F5F5F5;
+  padding: 2.34375vw 9.8958333333vw 7.0833333333vw;
+}
+.sec2 .wrap .sec2_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5.7291666667vw;
+}
+.sec2 .wrap .sec2_top .title {
+  font-family: "SourceHanSans CN m";
+  font-weight: 500;
+  font-size: 1.6666666667vw;
+  color: #000000;
+}
+.sec2 .wrap .sec2_top .more .common_btn {
+  background: #FFFFFF;
+}
+.sec2 .wrap .sec2_top .more .common_btn p {
+  color: #333333;
+}
+.sec2 .wrap .box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sec2 .wrap .box .l_box {
+  width: 29.1666666667vw;
+}
+.sec2 .wrap .box .l_box .item {
+  display: block;
+}
+.sec2 .wrap .box .l_box .item .item_box {
+  padding: 2.03125vw 2.5520833333vw;
+  border-radius: 0.625vw;
+  border: 0.0520833333vw solid #CCCCCC;
+  transition: 0.6s;
+  box-shadow: 0vw 0.3645833333vw 2.7083333333vw 0.3645833333vw rgba(0, 0, 0, 0);
+}
+.sec2 .wrap .box .l_box .item .item_box .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 1.0416666667vw;
+  color: #333333;
+  line-height: 1;
+  font-weight: 100;
+  margin-bottom: 0.9375vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sec2 .wrap .box .l_box .item .item_box .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: #666666;
+  line-height: 1;
+}
+.sec2 .wrap .box .l_box .item .item_box:hover {
+  border: 0.0520833333vw solid #FFFFFF;
+  background: #FFFFFF;
+  box-shadow: 0vw 0.3645833333vw 2.7083333333vw 0.3645833333vw rgba(0, 0, 0, 0.07);
+}
+.sec2 .wrap .box .l_box .item:not(:last-child) {
+  margin-bottom: 0.5729166667vw;
+}
+.sec2 .wrap .box .r_box {
+  width: 45.5729166667vw;
+}
+.sec2 .wrap .box .r_box .item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.sec2 .wrap .box .r_box .item .img {
+  width: 23.1770833333vw;
+  height: 13.59375vw;
+  border-radius: 0.625vw;
+  overflow: hidden;
+  position: relative;
+}
+.sec2 .wrap .box .r_box .item .img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 2s;
+}
+.sec2 .wrap .box .r_box .item .item_r {
+  width: 21.1458333333vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.625vw;
+  transition: 0.6s;
+  box-shadow: 0vw 0.3645833333vw 2.7083333333vw 0.3645833333vw rgba(0, 0, 0, 0);
+  position: relative;
+}
+.sec2 .wrap .box .r_box .item .item_r .jt {
+  width: 0.78125vw;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  transition: 0.6s;
+}
+.sec2 .wrap .box .r_box .item .item_r .jt img {
+  display: block;
+  width: 100%;
+}
+.sec2 .wrap .box .r_box .item .item_r .item_r_top {
+  transition: 0.6s;
+}
+.sec2 .wrap .box .r_box .item .item_r .item_r_top .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 1.0416666667vw;
+  color: #333333;
+  line-height: 1.6666666667vw;
+  font-weight: 100;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 3.3333333333vw;
+}
+.sec2 .wrap .box .r_box .item .item_r .item_r_top .h5 br {
+  display: none;
+}
+.sec2 .wrap .box .r_box .item .item_r .item_r_top .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: #666666;
+  line-height: 1;
+  margin: -0.5208333333vw 0 0;
+  transition: 0.6s;
+}
+.sec2 .wrap .box .r_box .item .item_r .info_box {
+  width: 100%;
+  border-radius: 0.625vw;
+  border: 0.0520833333vw solid #CCCCCC;
+  padding: 1.3020833333vw 1.3020833333vw 0.9375vw;
+  transition: 0.6s;
+}
+.sec2 .wrap .box .r_box .item .item_r .info_box .info_box_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sec2 .wrap .box .r_box .item .item_r .info_box .info_box_top .p {
+  font-family: "Avenir Next";
+  font-size: 0.7291666667vw;
+  color: #666666;
+  line-height: 1;
+}
+.sec2 .wrap .box .r_box .item .item_r .info_box .info_box_top .p span {
+  font-family: "Microsoft YaHei";
+}
+.sec2 .wrap .box .r_box .item .item_r .info_box .days {
+  display: flex;
+  gap: 0.4166666667vw;
+  margin: 0.4166666667vw 0 0;
+}
+.sec2 .wrap .box .r_box .item .item_r .info_box .days .day {
+  width: 2.0833333333vw;
+  height: 2.0833333333vw;
+  border: 0.0520833333vw solid #666666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Microsoft YaHei";
+  border-radius: 50%;
+  font-size: 0.625vw;
+  color: #666666;
+  font-weight: 100;
+}
+.sec2 .wrap .box .r_box .item:not(:last-child) {
+  margin-bottom: 2.0833333333vw;
+}
+.sec2 .wrap .box .r_box .item:hover .img img {
+  transform: scale(1.1);
+}
+.sec2 .wrap .box .r_box .item:hover .item_r {
+  box-shadow: 0vw 0.3645833333vw 2.7083333333vw 0.3645833333vw rgba(0, 0, 0, 0.07);
+}
+.sec2 .wrap .box .r_box .item:hover .item_r .item_r_top {
+  padding: 0.9375vw 1.3020833333vw;
+}
+.sec2 .wrap .box .r_box .item:hover .item_r .item_r_top .h5 br {
+  display: block;
+}
+.sec2 .wrap .box .r_box .item:hover .item_r .item_r_top .date {
+  margin: 0.4166666667vw 0 0;
+}
+.sec2 .wrap .box .r_box .item:hover .item_r .jt {
+  transform: translateX(1.3020833333vw) translateY(-50%);
+}
+.sec2 .wrap .box .r_box .item:hover .item_r .info_box {
+  border: 0.0520833333vw solid transparent;
+}
+
+.sec3 {
+  padding: 3.4375vw 10vw 6.875vw;
+}
+.sec3 .wrap .sec3_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.96875vw;
+}
+.sec3 .wrap .sec3_top .title {
+  font-family: "SourceHanSans CN m";
+  font-weight: 500;
+  font-size: 1.6666666667vw;
+  color: #000000;
+}
+.sec3 .wrap .sec3_top .more .common_btn {
+  background: #F5F5F5;
+}
+.sec3 .wrap .sec3_top .more .common_btn p {
+  color: #333333;
+}
+.sec3 .wrap .box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.sec3 .wrap .box .l_box {
+  width: 45.3125vw;
+}
+.sec3 .wrap .box .l_box .item {
+  display: block;
+  width: 100%;
+}
+.sec3 .wrap .box .l_box .item .img {
+  width: 45.3125vw;
+  height: 27.7083333333vw;
+  border-radius: 0.625vw;
+  overflow: hidden;
+}
+.sec3 .wrap .box .l_box .item .img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 2s;
+}
+.sec3 .wrap .box .l_box .item .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 1.0416666667vw;
+  color: #333333;
+  line-height: 1;
+  margin: 1.1979166667vw 0 0.78125vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sec3 .wrap .box .l_box .item .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: #333333;
+  line-height: 1;
+}
+.sec3 .wrap .box .l_box .item .jt {
+  width: 0.78125vw;
+  margin: 2.03125vw 0 0;
+  transition: 0.6s;
+}
+.sec3 .wrap .box .l_box .item .jt img {
+  display: block;
+  width: 100%;
+}
+.sec3 .wrap .box .l_box .item:hover .img img {
+  transform: scale(1.1);
+}
+.sec3 .wrap .box .l_box .item:hover .jt {
+  transform: rotate(45deg);
+}
+.sec3 .wrap .box .r_box {
+  display: flex;
+  flex-wrap: wrap;
+  width: 32.8125vw;
+  gap: 1.9791666667vw 1.5625vw;
+}
+.sec3 .wrap .box .r_box .item {
+  display: block;
+  width: 15.625vw;
+}
+.sec3 .wrap .box .r_box .item .img {
+  width: 100%;
+  height: 9.1145833333vw;
+  border-radius: 0.625vw;
+  overflow: hidden;
+}
+.sec3 .wrap .box .r_box .item .img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 2s;
+}
+.sec3 .wrap .box .r_box .item .h5 {
+  font-family: "Microsoft YaHei";
+  font-size: 0.8854166667vw;
+  color: #333333;
+  line-height: 1;
+  margin: 1.1979166667vw 0 2.34375vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sec3 .wrap .box .r_box .item .item_bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sec3 .wrap .box .r_box .item .item_bottom .date {
+  font-family: "Avenir Next";
+  font-weight: 200;
+  font-size: 0.7291666667vw;
+  color: #333333;
+  line-height: 1;
+}
+.sec3 .wrap .box .r_box .item .item_bottom .jt {
+  width: 0.78125vw;
+  transition: 0.6s;
+}
+.sec3 .wrap .box .r_box .item .item_bottom .jt img {
+  display: block;
+  width: 100%;
+}
+.sec3 .wrap .box .r_box .item:hover .img img {
+  transform: scale(1.1);
+}
+.sec3 .wrap .box .r_box .item:hover .item_bottom .jt {
+  transform: rotate(45deg);
+}
+
+/*# sourceMappingURL=newsCenter.css.map */
