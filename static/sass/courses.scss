@@ -276,3 +276,117 @@ $f: 19.2;
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .sec1 {
+    padding: 50px 5vw;
+    overflow: hidden;
+    .title {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+    .swiper_box {
+      .swiper {
+        width: 100%;
+        .swiper-slide {
+          .slide_box {
+            flex-direction: column-reverse;
+            padding: 20px;
+            border-radius: 8px;
+            .img {
+              width: 100%;
+              height: 40vw;
+              border-radius: 4px;
+            }
+            .slide_l {
+              width: 100%;
+              padding: 15px 0 0;
+              .h5 {
+                font-size: 13px;
+                line-height: 1.4;
+              }
+              .date {
+                font-size: 12px;
+                margin: 8px 0;
+              }
+              .info_box {
+                border-radius: 6px;
+                padding: 10px;
+                .info_box_top {
+                  .time {
+                    font-size: 11px;
+                  }
+                  .address {
+                    font-size: 11px;
+                  }
+                }
+                .days {
+                  margin: 15px 0 0;
+                  gap: 6px;
+                  .day {
+                    width: 30px;
+                    height: 30px;
+                    font-size: 10px;
+                  }
+                }
+              }
+            }
+          }
+        }
+        .swiper-pagination {
+          gap: 8px;
+          margin: 20px auto 0;
+          .swiper-pagination-bullet {
+            width: 8px;
+            height: 8px;
+          }
+        }
+      }
+    }
+  }
+  .sec2 {
+    padding: 50px 5vw;
+    .list {
+      gap: 40px;
+      margin-bottom: 30px;
+      .item {
+        width: 100%;
+        .img {
+          height: 50vw;
+          border-radius: 8px;
+        }
+        .item_top {
+          margin-bottom: 10px;
+          .h5 {
+            font-size: 13px;
+          }
+          .date {
+            font-size: 12px;
+            margin: 10px 0;
+          }
+          .info_box {
+            border-radius: 6px;
+            padding: 10px;
+            .info_box_top {
+              .time {
+                font-size: 11px;
+              }
+              .address {
+                font-size: 11px;
+              }
+            }
+            .days {
+              margin: 15px 0 0;
+              gap: 6px;
+              .day {
+                width: 30px;
+                height: 30px;
+                font-size: 10px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

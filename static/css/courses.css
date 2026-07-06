@@ -256,4 +256,110 @@
   transform: scale(1.1);
 }
 
+@media screen and (max-width: 768px) {
+  .sec1 {
+    padding: 50px 5vw;
+    overflow: hidden;
+  }
+  .sec1 .title {
+    font-size: 22px;
+    margin-bottom: 30px;
+  }
+  .sec1 .swiper_box .swiper {
+    width: 100%;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box {
+    flex-direction: column-reverse;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .img {
+    width: 100%;
+    height: 40vw;
+    border-radius: 4px;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l {
+    width: 100%;
+    padding: 15px 0 0;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .h5 {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .date {
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .info_box {
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .info_box .info_box_top .time {
+    font-size: 11px;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .info_box .info_box_top .address {
+    font-size: 11px;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .info_box .days {
+    margin: 15px 0 0;
+    gap: 6px;
+  }
+  .sec1 .swiper_box .swiper .swiper-slide .slide_box .slide_l .info_box .days .day {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+  }
+  .sec1 .swiper_box .swiper .swiper-pagination {
+    gap: 8px;
+    margin: 20px auto 0;
+  }
+  .sec1 .swiper_box .swiper .swiper-pagination .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+  }
+  .sec2 {
+    padding: 50px 5vw;
+  }
+  .sec2 .list {
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+  .sec2 .list .item {
+    width: 100%;
+  }
+  .sec2 .list .item .img {
+    height: 50vw;
+    border-radius: 8px;
+  }
+  .sec2 .list .item .item_top {
+    margin-bottom: 10px;
+  }
+  .sec2 .list .item .item_top .h5 {
+    font-size: 13px;
+  }
+  .sec2 .list .item .item_top .date {
+    font-size: 12px;
+    margin: 10px 0;
+  }
+  .sec2 .list .item .item_top .info_box {
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .sec2 .list .item .item_top .info_box .info_box_top .time {
+    font-size: 11px;
+  }
+  .sec2 .list .item .item_top .info_box .info_box_top .address {
+    font-size: 11px;
+  }
+  .sec2 .list .item .item_top .info_box .days {
+    margin: 15px 0 0;
+    gap: 6px;
+  }
+  .sec2 .list .item .item_top .info_box .days .day {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+  }
+}
+
 /*# sourceMappingURL=courses.css.map */

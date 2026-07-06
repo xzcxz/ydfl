@@ -1447,5 +1447,17 @@ section.unset {
       }
     }
   }
+  .common_page {
+    gap: 12px;
+    a {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+      border-radius: 4px;
+      &:nth-child(1),&:nth-last-child(1) {
+        font-size: 10px;
+      }
+    }
+  }
 
 }

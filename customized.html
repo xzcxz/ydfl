@@ -303,7 +303,7 @@
                                 <div class="des">远大方略与美的集团战略合作，打造“高效供应链”</div>
                             </div>
                             <div class="second_box_r_bottom">
-                                <a href="product.html">
+                                <a href="case.html">
                                     <p>探索我们的案例</p>
                                     <img src="static/images/jt3.png" alt="">
                                 </a>
@@ -438,9 +438,19 @@
             </div>
         </div>
         <div class="header_r">
-            <div class="lan">
+            <div class="lan" onclick="getLang(this)">
                 <div class="iconfont icon-yuyan"></div>
                 <p>CN</p>
+                <template>
+                    <a href="http://x-fulei.senjuweb.com/en">
+                        <p>EN</p>
+                        <p>English</p>
+                    </a>
+                    <a href="http://x-fulei.senjuweb.com">
+                        <p>CN</p>
+                        <p>简体中文</p>
+                    </a>
+                </template>
             </div>
             <div class="search iconfont icon-sousuo"></div>
             <div class="line"></div>
@@ -448,6 +458,89 @@
                 <p>获取咨询方案</p>
                 <img src="static/images/jt4.png" alt="">
             </a>
+        </div>
+        <div class="header_menu" style="display: none;">
+            <svg viewBox="0 0 64 48">
+                <path d="M19,15 L45,15 C70,15 58,-2 49.0177126,7 L19,37"></path>
+                <path d="M19,24 L45,24 C61.2371586,24 57,49 41,33 L32,24"></path>
+                <path d="M45,33 L19,33 C-8,33 6,-2 22,14 L45,37"></path>
+            </svg>
+        </div>
+        <div class="mobile_nav" style="display: none">
+            <div class="first">
+                <a href="index.html" class="">首页</a>
+            </div>
+            <div class="first">
+                <a href="product.html" class="">产品体系</a>
+                <img src="static/images/jt2.png" alt="">
+                <div class="second" >
+                    <a href="product.html" class="link">人力资源</a>
+                    <a href="product.html" class="link">战略管理</a>
+                    <a href="product.html" class="link">精益生产</a>
+                    <a href="product.html" class="link">集成运营</a>
+                    <a href="product.html" class="link">营销管理</a>
+                    <a href="product.html" class="link">国企改版</a>
+                    <a href="product.html" class="link">供应链</a>
+                    <a href="product.html" class="link">MES</a>
+                    <a href="product.html" class="link">工厂规划</a>
+                    <a href="product.html" class="link">WMS</a>
+                    <a href="product.html" class="link">研发管理</a>
+                    <a href="product.html" class="link">年度计划</a>
+                    <a href="case.html"  class="link">探索我们的案例</a>
+                </div>
+            </div>
+            <div class="first">
+                <a href="customized.html" class="">实效培训</a>
+            </div>
+            <div class="first">
+                <a href="case.html" class="">行业案例</a>
+            </div>
+            <div class="first">
+                <a href="chief.html" class="">师资团队</a>
+            </div>
+            <div class="first">
+                <a href="news_center.html" class="">新闻智库</a>
+            </div>
+            <div class="first">
+                <a href="about.html" class="">关于我们</a>
+                <img src="static/images/jt2.png" alt="">
+                <div class="second">
+                    <a href="about.html">公司简介</a>
+                    <a href="about.html?scrollTo=a1">企业文化</a>
+                    <a href="about.html?scrollTo=a2">发展历程</a>
+                    <a href="about.html?scrollTo=a3">荣誉资质</a>
+                    <a href="about.html?scrollTo=a4">合作伙伴</a>
+                </div>
+            </div>
+            <div class="first">
+                <a href="join.html" class="">加入我们</a>
+                <img src="static/images/jt2.png" alt="">
+                <div class="second">
+                    <a href="join.html?scrollTo=j1">人才理念</a>
+                    <a href="join.html">薪酬福利</a>
+                    <a href="join.html">发展规划</a>
+                    <a href="join.html">招聘岗位</a>
+                </div>
+            </div>
+            <div class="first">
+                <a href="contact.html" class="">联系我们</a>
+                <img src="static/images/jt2.png" alt="">
+                <div class="second">
+                    <a href="contact.html?scrollTo=c1">联系方式 </a>
+                    <a href="contact.html?scrollTo=c2">合作咨询</a>
+                </div>
+            </div>
+
+            <div class="first">
+                <a href="agent.html" class="">代理加盟</a>
+                <img src="static/images/jt2.png" alt="">
+                <div class="second">
+                    <a href="agent.html?scrollTo=a1">代理模式</a>
+                    <a href="agent.html?scrollTo=a2">代理要求</a>
+                    <a href="agent.html?scrollTo=a3">代理产品</a>
+                </div>
+            </div>
+
         </div>
         <div class="search_box">
             <form action="javascript:;">
@@ -915,8 +1008,41 @@
                 </div>
             </div>
         </div>
+
     </div>
 
+    <div class="list" style="display: none;">
+        <div class="item">
+            <div class="sort">01</div>
+            <div class="item_h5">针对定制</div>
+            <div class="item_p">专业咨询式调研方法，为企业剖析现状及需求，量身设计培训方案，针对性强</div>
+        </div>
+        <div class="item">
+            <div class="sort">02</div>
+            <div class="item_h5">严选师资</div>
+            <div class="item_p">360°评估严选师资，多年同类型企业管理或咨询辅导经验，理论及实践功底深厚</div>
+        </div>
+        <div class="item">
+            <div class="sort">03</div>
+            <div class="item_h5">训后转化</div>
+            <div class="item_p">无法落地评估的培训都是浪费!训后转化支持，助企业将知识转为执行，产生成果</div>
+        </div>
+        <div class="item">
+            <div class="sort">04</div>
+            <div class="item_h5">高效实效</div>
+            <div class="item_p">学习时间短、见效快、效果明显，企业获得高性价比的集中式培训方案</div>
+        </div>
+        <div class="item">
+            <div class="sort">05</div>
+            <div class="item_h5">专业服务</div>
+            <div class="item_p">标准化企业培训服务流程，导师+商务/教务+落地老师组成的高配团队全程跟踪服务</div>
+        </div>
+        <div class="item">
+            <div class="sort">06</div>
+            <div class="item_h5">实战落地</div>
+            <div class="item_p">课程及案例均来自企业项目实践，内容实战高效，直击企业实际问题，能落地高转化</div>
+        </div>
+    </div>
 
 </div>
 
@@ -1421,6 +1547,12 @@
                 rotate: 20,
                 slideShadows: false,
                 stretch: 0
+            },
+            breakpoints:{
+                768:{
+                    slidesPerView: 2,
+                    spaceBetween: 100/1920*clientWidth,
+                }
             },
         })
     })
