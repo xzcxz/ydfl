@@ -563,3 +563,23 @@ $f: 19.2;
 }
 
 
+@media screen and (max-width: 768px) {
+  .sec1 {
+    padding: 50px 5vw;
+    .wrap {
+      width: 100%;
+      padding: 30px 20px;
+      .title {
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 25px;
+      }
+      .box {
+        display: block;
+        .l_box {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

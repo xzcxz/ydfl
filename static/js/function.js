@@ -44,7 +44,7 @@ pageInit()
 
 // 滚动处理
 function getScrollTop(scrollTop) {
-    AOS.init({mobile: all_mobile, once: false});
+    AOS.init({ once: false});
     header ? scrollTop > 20 ? header.classList.add('on') : header.classList.remove('on') : ''
     aside ? scrollTop > clientHeight ? aside.classList.add('show') : aside.classList.remove('show') : ''
     parallax ? getTransform(parallax,scrollTop) : ''
@@ -222,3 +222,16 @@ $('.header .search_box').click(function (e) {
 $('body').click(function () {
     $('.header .search_box').removeClass('show');
 })
+
+if (clientWidth<768) {
+    $('.header .header_menu').click(function () {
+        $(".header .mobile_nav").toggleClass('on')
+        $(this).toggleClass('active')
+    })
+    $('.header .mobile_nav .first').click(function (e) {
+        $(this).toggleClass('active');
+        $(this).find('.second').stop().slideToggle(300);
+        $(this).siblings().find('.second').stop().slideUp(300);
+        $(this).siblings().removeClass('active');
+    })
+}

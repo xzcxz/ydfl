@@ -220,7 +220,16 @@
 .sec2 {
   padding: 8.4375vw 10vw 4.21875vw;
 }
+.sec2 .wrap .part {
+  width: 100%;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+}
 .sec2 .wrap .item {
+  width: 100%;
   display: flex;
   height: 31.9791666667vw;
   background: #F5F5F5;
@@ -313,8 +322,166 @@
 .sec2 .wrap .item .item_r .img:hover img {
   transform: scale(1.1);
 }
-.sec2 .wrap .item:not(:last-child) {
-  margin-bottom: 3.9583333333vw;
+
+@media screen and (max-width: 768px) {
+  .sec1 {
+    padding: 40px 5vw 50px;
+  }
+  .sec1 .wrap .sec1_top {
+    display: block;
+    margin-bottom: 35px;
+  }
+  .sec1 .wrap .sec1_top .title {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  .sec1 .wrap .sec1_top .r {
+    gap: 8px;
+  }
+  .sec1 .wrap .sec1_top .r .text {
+    width: 160px;
+    height: 40px;
+    border-radius: 6px;
+    padding: 0 5px 0 10px;
+  }
+  .sec1 .wrap .sec1_top .r .text .txt {
+    font-size: 12px;
+  }
+  .sec1 .wrap .sec1_top .r .text .icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+  }
+  .sec1 .wrap .sec1_top .r .text .icon img {
+    width: 8px;
+  }
+  .sec1 .wrap .swiper_box {
+    width: 100%;
+  }
+  .sec1 .wrap .swiper_box .btns {
+    position: unset;
+    left: unset;
+    transform: unset;
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0 0;
+  }
+  .sec1 .wrap .swiper_box .btns .iconfont {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  .sec1 .wrap .swiper_box .swiper {
+    width: 160%;
+    left: -30%;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box {
+    height: 360px;
+    border-radius: 8px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top {
+    height: 200px;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .label {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 0 0 15px auto;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .logo {
+    width: 100px;
+    height: 40px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .h5 {
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 0 20px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .h5 br {
+    display: none;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .common_btn {
+    width: 120px;
+    height: 36px;
+    padding: 0 12px;
+    bottom: 10px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .common_btn p {
+    font-size: 12px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .common_btn img {
+    width: 12px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .slide_box_top .slide_box_top_bg {
+    filter: blur(20px);
+    height: 120px;
+    top: 120px;
+  }
+  .sec1 .wrap .swiper_box .swiper .swiper-slide .slide_box .img {
+    height: 180px;
+    border-radius: 0 0 8px 8px;
+  }
+  .sec2 {
+    padding: 60px 5vw;
+  }
+  .sec2 .wrap .part {
+    height: unset;
+    position: unset;
+  }
+  .sec2 .wrap .part:not(:last-child) {
+    margin-bottom: 30px;
+  }
+  .sec2 .wrap .part .item {
+    height: unset;
+    border-radius: 8px;
+    flex-direction: column-reverse;
+  }
+  .sec2 .wrap .part .item .logo_box {
+    display: none;
+  }
+  .sec2 .wrap .part .item .item_r {
+    padding: 20px;
+    border-radius: 8px 8px 0 0;
+    flex-direction: column-reverse;
+  }
+  .sec2 .wrap .part .item .item_r .img {
+    width: 100%;
+    border-radius: 6px;
+    height: 50vw;
+  }
+  .sec2 .wrap .part .item .item_r .item_text {
+    width: 100%;
+    padding: 30px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sec2 .wrap .part .item .item_r .item_text .label {
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 2px;
+    margin-bottom: 0;
+  }
+  .sec2 .wrap .part .item .item_r .item_text .year {
+    font-size: 20px;
+    width: 60%;
+    text-align: right;
+  }
+  .sec2 .wrap .part .item .item_r .item_text .h5 {
+    font-size: 13px;
+    width: 100%;
+    line-height: 1.6;
+    margin: 15px 0 20px;
+    padding: 0 8px;
+  }
+  .sec2 .wrap .part .item .item_r .item_text .h5 br {
+    display: none;
+  }
 }
 
 /*# sourceMappingURL=case.css.map */
