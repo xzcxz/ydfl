@@ -273,4 +273,109 @@
   border: 0.0520833333vw solid rgba(255, 255, 255, 0.4);
 }
 
+@media screen and (max-width: 768px) {
+  .sec1 {
+    height: unset;
+    padding: 40px 5vw 50px;
+  }
+  .sec1 .position1 .sec1_box {
+    height: 100%;
+  }
+  .sec1 .position {
+    position: unset;
+    height: unset;
+    margin-bottom: 25px;
+  }
+  .sec1 .position .sec1_top {
+    padding: 0;
+  }
+  .sec1 .position .sec1_top .title {
+    font-size: 22px;
+  }
+  .sec1 .position .sec1_top .des {
+    font-size: 13px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 10px 0 0;
+  }
+  .sec1 .position .sec1_top .des br {
+    display: none;
+  }
+  .sec1 .fix {
+    height: unset;
+  }
+  .sec1 .fix .img {
+    width: 100% !important;
+    height: 50vw !important;
+    border-radius: 8px !important;
+  }
+  .sec2 {
+    padding: 50px 5vw;
+    overflow: hidden;
+  }
+  .sec2 .title {
+    font-size: 22px;
+  }
+  .sec2 .des {
+    font-size: 13px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 10px 0 25px;
+  }
+  .sec2 .des br {
+    display: none;
+  }
+  .sec2 .sec2_swiper1 {
+    display: none;
+  }
+  .sec2 .swiper_box .btns {
+    position: unset;
+    margin: 20px 0 0;
+    justify-content: center;
+    gap: 15px;
+    transform: unset;
+  }
+  .sec2 .swiper_box .btns .iconfont {
+    width: 36px;
+    font-size: 12px;
+    height: 36px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DA251C;
+    color: #FFFFFF !important;
+  }
+  .sec2 .swiper_box .swiper {
+    width: 100%;
+    overflow: unset;
+  }
+  .sec2 .swiper_box .swiper .swiper-slide .slide_box {
+    height: 50vw;
+    border-radius: 8px;
+  }
+  .sec2 .swiper_box .swiper .swiper-slide .slide_box p {
+    font-size: 12px;
+    bottom: 15px;
+  }
+  .sec3 {
+    height: unset;
+  }
+  .sec3 .sec3_box {
+    width: 100%;
+    position: unset;
+    padding: 70px 10px;
+  }
+  .sec3 .sec3_box .title {
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 1.4;
+  }
+  .sec3 > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
 /*# sourceMappingURL=join.css.map */

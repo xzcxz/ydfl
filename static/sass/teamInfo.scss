@@ -458,3 +458,192 @@ $f: 19.2;
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .sec1 {
+    padding: 100px 5vw 40px;
+    .part1 {
+      display: block;
+      .img {
+        width: 220px;
+      }
+      .part_r {
+        padding: 30px 0 0;
+        width: 100%;
+        .name {
+          font-size: 20px;
+        }
+        .des {
+          font-size: 14px;
+          line-height: 1.6;
+          margin: 15px 0 20px;
+        }
+        .part_video {
+          .part_video_h5 {
+            font-size: 16px;
+            margin-bottom: 20px;
+          }
+          .part_flex {
+            gap: 10px;
+            .video {
+              width: calc(33.333% - 5px);
+              height: 17vw;
+              border-radius: 6px;
+              .play {
+                width: 20px;
+                height: 20px;
+                border-radius: 20px;
+                &:after {
+                  width: 6px;
+                  height: 6px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    .part2 {
+      .part_title {
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+      .swiper {
+        .swiper-slide {
+          .slide_box {
+            height: unset;
+            padding: 30px 0 20px;
+            border-radius: 8px;
+            &:after {
+              width: 20px;
+              height: 8px;
+              border-radius: 3px;
+              bottom: 16px;
+            }
+            .icon {
+              width: 40px;
+              height: 40px;
+              margin: 0 auto 20px;
+            }
+            .slide_bottom {
+              position: unset;
+              width: 90%;
+              transform: unset;
+              margin: 0 auto;
+              height: unset;
+              border-radius: 6px;
+              padding: 15px 0;
+              .p {
+                font-size: 14px;
+                line-height: 1.4;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .sec2 {
+    padding: 50px 5vw;
+    .title {
+      font-size: 22px ;
+      margin-bottom: 30px;
+    }
+    .list {
+      gap: 15px 0;
+      justify-content: space-between;
+      .item {
+        width: 100%;
+        .item_box {
+          height: unset;
+          padding: 15px;
+          border-radius: 8px;
+          img {
+            width: 40px;
+            transform: unset;
+          }
+          p {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+  .sec3 {
+    padding: 50px 5vw;
+    .common_bg {
+      max-width: unset;
+      width: unset;
+      height: 270px;
+    }
+    .title {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .des {
+      font-size: 14px;
+      width: 100%;
+      line-height: 1.4;
+      margin: 10px 0 40px;
+    }
+
+    .swiper {
+      width: 160%;
+      left: -30%;
+      .swiper-slide {
+        .slide_box {
+          height: 360px;
+          border-radius: 8px;
+          .slide_box_top {
+            height: 220px;
+            border-radius: 8px;
+            padding: 8px;
+            .label {
+              font-size: 10px;
+              padding: 4px 8px;
+              border-radius: 4px;
+              margin: 0 0 15px auto;
+            }
+            .logo {
+              width: 100px;
+              height: 40px;
+            }
+            .p {
+              font-size: 10px;
+              margin: 8px 0 0;
+            }
+            .h5 {
+              font-size: 12px;
+              line-height: 1.6;
+              padding: 0 20px;
+              br {
+                display: none;
+              }
+            }
+            .common_btn {
+              width: 120px;
+              height: 36px;
+              padding: 0 12px;
+              bottom: 10px;
+              p {
+                font-size: 12px;
+              }
+              img {
+                width: 12px;
+              }
+            }
+            .slide_box_top_bg {
+              filter: blur(20px);
+              height: 120px;
+              top: 120px;
+            }
+          }
+          .img {
+            height: 180px;
+            border-radius: 0 0 8px 8px;
+          }
+        }
+      }
+    }
+  }
+}

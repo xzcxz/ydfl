@@ -819,12 +819,18 @@
     $(function () {
         let sec1_swiper = new Swiper('.sec1_swiper', {
             speed: 1000,
-            slidesPerView: 4,
-            spaceBetween: 34/1920*clientHeight,
+            slidesPerView: 1.2,
+            spaceBetween: 20,
             loop: true,
             pagination: {
                 el: '.sec1 .swiper-pagination',
                 clickable: true,
+            },
+            breakpoints:{
+                768:{
+                    slidesPerView: 4,
+                    spaceBetween: 34/1920*clientHeight,
+                }
             },
         })
 
@@ -833,7 +839,7 @@
             initialSlide: 1,
             centeredSlides: true,
             slidesPerView: 2,
-            spaceBetween: 100/1920*clientWidth,
+            spaceBetween: 20,
             effect: 'coverflow',
             slideToClickedSlide: true,
             parallax : true,
@@ -844,6 +850,12 @@
                 rotate: 20,
                 slideShadows: false,
                 stretch: 0
+            },
+            breakpoints:{
+                768:{
+                    slidesPerView: 2,
+                    spaceBetween: 100/1920*clientWidth,
+                }
             },
         })
     })

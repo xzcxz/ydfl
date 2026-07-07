@@ -436,4 +436,182 @@
   background: linear-gradient(180deg, #FCFCFC 40%, #B9C9DD);
 }
 
+@media screen and (max-width: 768px) {
+  .sec1 {
+    padding: 100px 5vw 40px;
+  }
+  .sec1 .part1 {
+    display: block;
+  }
+  .sec1 .part1 .img {
+    width: 220px;
+  }
+  .sec1 .part1 .part_r {
+    padding: 30px 0 0;
+    width: 100%;
+  }
+  .sec1 .part1 .part_r .name {
+    font-size: 20px;
+  }
+  .sec1 .part1 .part_r .des {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 15px 0 20px;
+  }
+  .sec1 .part1 .part_r .part_video .part_video_h5 {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .sec1 .part1 .part_r .part_video .part_flex {
+    gap: 10px;
+  }
+  .sec1 .part1 .part_r .part_video .part_flex .video {
+    width: calc(33.333% - 5px);
+    height: 17vw;
+    border-radius: 6px;
+  }
+  .sec1 .part1 .part_r .part_video .part_flex .video .play {
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+  }
+  .sec1 .part1 .part_r .part_video .part_flex .video .play:after {
+    width: 6px;
+    height: 6px;
+  }
+  .sec1 .part2 .part_title {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .sec1 .part2 .swiper .swiper-slide .slide_box {
+    height: unset;
+    padding: 30px 0 20px;
+    border-radius: 8px;
+  }
+  .sec1 .part2 .swiper .swiper-slide .slide_box:after {
+    width: 20px;
+    height: 8px;
+    border-radius: 3px;
+    bottom: 16px;
+  }
+  .sec1 .part2 .swiper .swiper-slide .slide_box .icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 20px;
+  }
+  .sec1 .part2 .swiper .swiper-slide .slide_box .slide_bottom {
+    position: unset;
+    width: 90%;
+    transform: unset;
+    margin: 0 auto;
+    height: unset;
+    border-radius: 6px;
+    padding: 15px 0;
+  }
+  .sec1 .part2 .swiper .swiper-slide .slide_box .slide_bottom .p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .sec2 {
+    padding: 50px 5vw;
+  }
+  .sec2 .title {
+    font-size: 22px;
+    margin-bottom: 30px;
+  }
+  .sec2 .list {
+    gap: 15px 0;
+    justify-content: space-between;
+  }
+  .sec2 .list .item {
+    width: 100%;
+  }
+  .sec2 .list .item .item_box {
+    height: unset;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  .sec2 .list .item .item_box img {
+    width: 40px;
+    transform: unset;
+  }
+  .sec2 .list .item .item_box p {
+    font-size: 14px;
+  }
+  .sec3 {
+    padding: 50px 5vw;
+  }
+  .sec3 .common_bg {
+    max-width: unset;
+    width: unset;
+    height: 270px;
+  }
+  .sec3 .title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .sec3 .des {
+    font-size: 14px;
+    width: 100%;
+    line-height: 1.4;
+    margin: 10px 0 40px;
+  }
+  .sec3 .swiper {
+    width: 160%;
+    left: -30%;
+  }
+  .sec3 .swiper .swiper-slide .slide_box {
+    height: 360px;
+    border-radius: 8px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top {
+    height: 220px;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .label {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 0 0 15px auto;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .logo {
+    width: 100px;
+    height: 40px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .p {
+    font-size: 10px;
+    margin: 8px 0 0;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .h5 {
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 0 20px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .h5 br {
+    display: none;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .common_btn {
+    width: 120px;
+    height: 36px;
+    padding: 0 12px;
+    bottom: 10px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .common_btn p {
+    font-size: 12px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .common_btn img {
+    width: 12px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .slide_box_top .slide_box_top_bg {
+    filter: blur(20px);
+    height: 120px;
+    top: 120px;
+  }
+  .sec3 .swiper .swiper-slide .slide_box .img {
+    height: 180px;
+    border-radius: 0 0 8px 8px;
+  }
+}
+
 /*# sourceMappingURL=teamInfo.css.map */

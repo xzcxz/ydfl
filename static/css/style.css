@@ -739,6 +739,21 @@ section.unset {
   display: flex;
   align-items: center;
   gap: 0.4166666667vw;
+  position: relative;
+  z-index: 3;
+}
+.header .header_r .link:after {
+  content: "";
+  width: 130%;
+  height: 2.7083333333vw;
+  position: absolute;
+  background: #DA251C;
+  border-radius: 0.625vw;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: left;
+  z-index: -1;
+  transition: 0.6s;
 }
 .header .header_r .link p {
   font-family: "SourceHanSans CN m";
@@ -752,11 +767,15 @@ section.unset {
   width: 0.78125vw;
   transition: 0.6s;
 }
+.header .header_r .link:hover:after {
+  transform: translateX(-50%) scaleX(1);
+}
 .header .header_r .link:hover p {
-  color: #DA251C;
+  color: #FFFFFF;
 }
 .header .header_r .link:hover img {
   transform: rotate(45deg);
+  filter: brightness(0) invert(1);
 }
 .header.hide {
   transform: translateY(-100%);
@@ -1383,6 +1402,34 @@ section.unset {
   }
   .common_page a:nth-child(1), .common_page a:nth-last-child(1) {
     font-size: 10px;
+  }
+  .aside {
+    padding: 10px 0;
+    border-radius: 8px 0 0 8px;
+    width: 50px;
+  }
+  .aside .item {
+    height: 50px;
+  }
+  .aside .item .item_box {
+    height: 50px;
+    border-radius: 25px;
+    padding: 0 60px 0 20px;
+    width: unset;
+  }
+  .aside .item .item_box .tel {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .aside .item .item_box .des {
+    font-size: 8px;
+  }
+  .aside .item .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .aside .item p {
+    font-size: 9px;
   }
 }
 

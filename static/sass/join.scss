@@ -287,3 +287,114 @@ $f: 19.2;
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .sec1 {
+    height: unset;
+    padding: 40px 5vw 50px;
+    .position1 {
+      .sec1_box {
+        height: 100%;
+      }
+    }
+    .position {
+      position: unset;
+      height: unset;
+      margin-bottom: 25px;
+      .sec1_top {
+        padding: 0;
+        .title {
+          font-size: 22px;
+        }
+        .des {
+          font-size: 13px;
+          line-height: 1.6;
+          width: 100%;
+          margin: 10px 0 0;
+          br {
+            display: none;
+          }
+        }
+      }
+    }
+    .fix {
+      height: unset;
+      .img {
+        width: 100% !important;
+        height: 50vw !important;
+        border-radius: 8px !important;
+      }
+    }
+  }
+  .sec2 {
+    padding: 50px 5vw;
+    overflow: hidden;
+    .title {
+      font-size: 22px;
+    }
+    .des {
+      font-size: 13px;
+      line-height: 1.6;
+      width: 100%;
+      margin: 10px 0 25px;
+      br {
+        display: none;
+      }
+    }
+    .sec2_swiper1 {
+      display: none;
+    }
+    .swiper_box {
+      .btns {
+        position: unset;
+        margin: 20px 0 0;
+        justify-content: center;
+        gap: 15px;
+        transform: unset;
+        .iconfont {
+          width: 36px;
+          font-size: 12px;
+          height: 36px;
+          border-radius: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #DA251C;
+          color: #FFFFFF !important;
+        }
+      }
+      .swiper {
+        width: 100%;
+        overflow: unset;
+        .swiper-slide {
+          .slide_box {
+            height: 50vw;
+            border-radius: 8px;
+            p {
+              font-size: 12px;
+              bottom: 15px;
+            }
+          }
+        }
+      }
+    }
+  }
+  .sec3 {
+    height: unset;
+    .sec3_box {
+      width: 100%;
+      position: unset;
+      padding: 70px 10px;
+      .title {
+        font-size: 15px;
+        margin-bottom: 30px;
+        line-height: 1.4;
+      }
+    }
+    &>img {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+}

@@ -1318,7 +1318,13 @@
 </div>
 
 <div class="sec9">
-    <div class="title" aos="fade-top">企业培训案例</div>
+    <div class="sec9_title">
+        <div class="title" aos="fade-top">企业培训案例</div>
+        <div class="btns">
+            <div class="iconfont icon-jiantou prev"></div>
+            <div class="iconfont icon-jiantou next"></div>
+        </div>
+    </div>
     <div class="swiper sec9_swiper" aos="fade-top">
         <div class="swiper-wrapper">
             <div class="swiper-slide">
@@ -1547,6 +1553,10 @@
                 rotate: 20,
                 slideShadows: false,
                 stretch: 0
+            },
+            navigation: {
+                nextEl: '.sec9 .next',
+                prevEl: '.sec9 .prev',
             },
             breakpoints:{
                 768:{

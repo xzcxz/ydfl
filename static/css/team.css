@@ -355,4 +355,142 @@
   margin: 3.9583333333vw 0 0;
 }
 
+@media screen and (max-width: 768px) {
+  .common_banner .scroll {
+    right: 10px;
+    bottom: 15px;
+  }
+  .common_banner .scroll > img {
+    width: 4px;
+  }
+  .common_banner .scroll .jt {
+    width: 32px;
+    height: 32px;
+  }
+  .common_banner .scroll .jt img {
+    width: 12px;
+  }
+  .sec1 {
+    padding: 50px 5vw;
+  }
+  .sec1 .title {
+    font-size: 22px;
+    margin-bottom: 30px;
+  }
+  .sec1 .swiper {
+    width: 100%;
+  }
+  .sec1 .swiper .swiper-slide .slide_bottom {
+    width: 100%;
+    border-radius: 8px;
+    margin: -20px 0 0;
+  }
+  .sec1 .swiper .swiper-slide .slide_bottom .slide_bottom_box {
+    width: 100%;
+    padding: 20px;
+    height: unset;
+  }
+  .sec1 .swiper .swiper-slide .slide_bottom .slide_bottom_box > img {
+    width: 150px;
+    filter: blur(20px);
+    top: -187px;
+  }
+  .sec1 .swiper .swiper-slide .slide_bottom .slide_bottom_box .p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .sec1 .swiper .swiper-slide .slide_bottom .slide_bottom_box .jt {
+    width: 13px;
+    right: 15px;
+  }
+  .sec1 .swiper .swiper-slide .slide_box {
+    padding: 40px 0 0;
+    height: unset;
+  }
+  .sec1 .swiper .swiper-slide .slide_box .name {
+    font-size: 14px;
+    left: 8px;
+    top: 195px;
+  }
+  .sec1 .swiper .swiper-slide .slide_box .peo {
+    width: 150px;
+  }
+  .sec1 .swiper .swiper-slide .slide_box .zi_box {
+    top: 70px;
+  }
+  .sec1 .swiper .swiper-slide .slide_box .zi_box .zi .zi_flex p {
+    font-size: 46px;
+  }
+  .sec1 .swiper-pagination {
+    margin: 20px auto 0;
+    gap: 10px;
+  }
+  .sec1 .swiper-pagination .swiper-pagination-bullet {
+    width: 18px;
+    height: 18px;
+  }
+  .sec1 .swiper-pagination .swiper-pagination-bullet:after {
+    width: 8px;
+    height: 8px;
+  }
+  .sec2 {
+    padding: 50px 5vw;
+  }
+  .sec2 .title {
+    font-size: 22px;
+    margin-bottom: 30px;
+  }
+  .sec2 .list {
+    gap: 25px;
+  }
+  .sec2 .list .item {
+    width: 100%;
+  }
+  .sec2 .list .item .item_top {
+    padding: 40px 0 0;
+    height: unset;
+    border-radius: 8px;
+  }
+  .sec2 .list .item .item_top .name {
+    font-size: 16px;
+    left: 15px;
+    top: 190px;
+  }
+  .sec2 .list .item .item_top .peo {
+    width: 150px;
+  }
+  .sec2 .list .item .item_top .zi_box {
+    top: 70px;
+  }
+  .sec2 .list .item .item_top .zi_box .zi .zi_flex p {
+    font-size: 46px;
+  }
+  .sec2 .list .item .item_bottom {
+    width: 100%;
+    border-radius: 8px;
+    margin: -20px 0 0;
+  }
+  .sec2 .list .item .item_bottom .item_bottom_box {
+    width: 100%;
+    padding: 20px;
+    height: unset;
+  }
+  .sec2 .list .item .item_bottom .item_bottom_box > img {
+    width: 150px;
+    filter: blur(20px);
+    top: -187px;
+  }
+  .sec2 .list .item .item_bottom .item_bottom_box .p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .sec2 .list .item .item_bottom .item_bottom_box .jt {
+    width: 13px;
+    right: 15px;
+  }
+  .sec2 .common_page {
+    margin: 30px 0 0;
+  }
+}
+
 /*# sourceMappingURL=team.css.map */

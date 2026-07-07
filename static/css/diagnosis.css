@@ -275,7 +275,7 @@
   padding: 0 1.1979166667vw;
   font-size: 0.7291666667vw;
 }
-.section .part2 form .input input:focus ~ .placeholder {
+.section .part2 form .input input:not(:placeholder-shown) + .placeholder {
   opacity: 0;
 }
 .section .part2 form .input textarea {
@@ -288,7 +288,7 @@
   border-radius: 0.625vw 0.625vw 0.625vw 0.625vw;
   border: none;
 }
-.section .part2 form .input textarea:focus ~ .placeholder {
+.section .part2 form .input textarea:not(:placeholder-shown) + .placeholder {
   opacity: 0;
 }
 .section .part2 form .input.textarea {
@@ -317,6 +317,162 @@
 }
 .section .part2 form button img {
   filter: brightness(0) invert(1);
+}
+
+@media screen and (max-width: 768px) {
+  .common_banner .text .h1 {
+    margin-bottom: 20px;
+  }
+  .common_banner .text .more .link {
+    height: 50px;
+    padding: 5px 15px 5px 5px;
+    border-radius: 25px;
+  }
+  .common_banner .text .more .link .icon {
+    width: 40px;
+    height: 40px;
+  }
+  .common_banner .text .more .link .icon img {
+    width: 20px;
+  }
+  .common_banner .text .more .link .link_h5 {
+    font-size: 13px;
+    margin: 0 10px;
+  }
+  .common_banner .text .more .link .link_p {
+    font-size: 16px;
+  }
+  .section {
+    padding: 50px 5vw;
+  }
+  .section .part1 {
+    width: 100%;
+  }
+  .section .part1 .img {
+    width: 60%;
+    margin: 0 auto;
+  }
+  .section .part1 .label {
+    font-size: 18px;
+    position: unset;
+    height: unset;
+    background: unset;
+    padding: 0;
+    margin-bottom: 15px;
+  }
+  .section .part1 .label1 {
+    font-size: 13px;
+    height: unset;
+    padding: 6px 10px;
+    border-radius: 20px;
+    top: 312px;
+    left: -1vw;
+  }
+  .section .part1 .label2 {
+    font-size: 13px;
+    height: unset;
+    padding: 6px 10px;
+    border-radius: 20px;
+    top: 322px;
+    left: unset;
+    right: -1vw;
+  }
+  .section .part1 .label3 {
+    position: unset;
+    margin-bottom: 20px;
+  }
+  .section .part1 .label3 .link {
+    height: 50px;
+    padding: 5px 15px 5px 5px;
+    border-radius: 25px;
+  }
+  .section .part1 .label3 .link .icon {
+    width: 40px;
+    height: 40px;
+  }
+  .section .part1 .label3 .link .icon img {
+    width: 20px;
+  }
+  .section .part1 .label3 .link .link_h5 {
+    font-size: 13px;
+    margin: 0 10px;
+  }
+  .section .part1 .label3 .link .link_p {
+    font-size: 16px;
+  }
+  .section .part1 .btn {
+    bottom: 30px;
+    left: 25vw;
+  }
+  .section .part1 .btn .more {
+    width: 100px;
+    height: 40px;
+    border-radius: 20px;
+  }
+  .section .part1 .btn .more:after {
+    border-radius: 20px;
+  }
+  .section .part1 .btn .more p {
+    font-size: 13px;
+  }
+  .section .part1 .list {
+    position: unset;
+    margin-bottom: 15px;
+  }
+  .section .part1 .list .item {
+    width: 100%;
+    height: unset;
+    padding: 10px 15px;
+    border-radius: 8px;
+  }
+  .section .part1 .list .item:not(:last-child) {
+    margin-bottom: 10px;
+  }
+  .section .part1 .list .item .icon {
+    width: 32px;
+  }
+  .section .part1 .list .item p {
+    font-size: 14px;
+  }
+  .section .part2 {
+    padding: 30px 15px;
+    border-radius: 8px;
+  }
+  .section .part2 .title {
+    font-size: 18px;
+  }
+  .section .part2 .des {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 20px;
+  }
+  .section .part2 .des br {
+    display: none;
+  }
+  .section .part2 form {
+    gap: 10px;
+  }
+  .section .part2 form .input {
+    width: 100%;
+    height: 50px;
+    border-radius: 4px;
+  }
+  .section .part2 form .input input {
+    padding: 0 15px;
+    font-size: 13px;
+  }
+  .section .part2 form .input .placeholder {
+    font-size: 13px;
+    left: 15px;
+  }
+  .section .part2 form .input.textarea .placeholder {
+    top: 10px;
+  }
+  .section .part2 form .input.textarea textarea {
+    height: 150px;
+    padding: 10px 15px;
+    font-size: 13px;
+  }
 }
 
 /*# sourceMappingURL=diagnosis.css.map */
